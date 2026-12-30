@@ -113,4 +113,4 @@ Tests: `pytest`. The four that need Postgres are skipped unless `TEST_DATABASE_U
 
 ## Author
 
-Mohammad Adnan Shakil, [GitHub](https://github.com/Mohammad-Adnan-Shakil)
+Mohammad Adnan Shakil, [GitHub](https://github.com/Mohammad-Adnan-Shakil), [LinkedIn](https://linkedin.com/in/mohammadadnanshakil)
