@@ -1,0 +1,670 @@
+{
+  "generated_at": "2026-12-29T15:29:17+00:00",
+  "script": "scripts/audit_data.py",
+  "fastf1_version": "3.8.3",
+  "problems": [
+    "missing_races",
+    "races_with_duplicates",
+    "races_without_exactly_one_summary",
+    "driver_pit_count_mismatches",
+    "lap_time_malformed",
+    "position_none",
+    "tyre_age_none",
+    "compound_missing",
+    "grid_p0",
+    "non_finisher_described_as_finishing"
+  ],
+  "totals": {
+    "rows": 85930,
+    "distinct_rows": 82241,
+    "duplicate_rows": 3689,
+    "races_stored": 68,
+    "races_scheduled": 70
+  },
+  "missing_races": [
+    "2024 British Grand Prix",
+    "2025 British Grand Prix"
+  ],
+  "unexpected_races": [],
+  "races_with_duplicates": [
+    {
+      "season": 2023,
+      "race": "Belgian Grand Prix",
+      "rows": 1858,
+      "distinct_rows": 929,
+      "duplicate_rows": 929,
+      "race_summaries": 2
+    },
+    {
+      "season": 2024,
+      "race": "Austrian Grand Prix",
+      "rows": 3068,
+      "distinct_rows": 1534,
+      "duplicate_rows": 1534,
+      "race_summaries": 2
+    },
+    {
+      "season": 2025,
+      "race": "Austrian Grand Prix",
+      "rows": 2452,
+      "distinct_rows": 1226,
+      "duplicate_rows": 1226,
+      "race_summaries": 2
+    }
+  ],
+  "races_without_exactly_one_summary": [
+    {
+      "season": 2023,
+      "race": "Belgian Grand Prix",
+      "rows": 1858,
+      "distinct_rows": 929,
+      "duplicate_rows": 929,
+      "race_summaries": 2
+    },
+    {
+      "season": 2024,
+      "race": "Austrian Grand Prix",
+      "rows": 3068,
+      "distinct_rows": 1534,
+      "duplicate_rows": 1534,
+      "race_summaries": 2
+    },
+    {
+      "season": 2025,
+      "race": "Austrian Grand Prix",
+      "rows": 2452,
+      "distinct_rows": 1226,
+      "duplicate_rows": 1226,
+      "race_summaries": 2
+    }
+  ],
+  "text_problems": {
+    "lap_time_malformed": 70,
+    "position_none": 1,
+    "tyre_age_none": 469,
+    "compound_missing": 451,
+    "grid_p0": 3,
+    "non_finisher_described_as_finishing": 178,
+    "embedding_missing": 0
+  },
+  "driver_pit_count_mismatches": 71,
+  "context": {
+    "rows_by_type": {
+      "lap": 78351,
+      "pit_stop": 2477,
+      "race": 1418,
+      "race_summary": 71,
+      "stint": 3613
+    },
+    "rows_by_season": {
+      "2023": 27436,
+      "2024": 29334,
+      "2025": 29160
+    },
+    "rows_by_insert_date": {
+      "2026-07-25": 85930
+    },
+    "embedding_dimensions": {
+      "384": 85930
+    },
+    "race_status_values": {
+      "Finished": 931,
+      "Lapped": 308,
+      "Retired": 153,
+      "Disqualified": 10,
+      "Did not start": 8,
+      "Accident": 3,
+      "Collision damage": 2,
+      "Withdrew": 2,
+      "Undertray": 1
+    },
+    "races_marked_wet": 14,
+    "table_size_mb": 331.1
+  },
+  "races": [
+    {
+      "season": 2023,
+      "race": "Abu Dhabi Grand Prix",
+      "rows": 1271,
+      "distinct_rows": 1271,
+      "duplicate_rows": 0,
+      "race_summaries": 1
+    },
+    {
+      "season": 2023,
+      "race": "Australian Grand Prix",
+      "rows": 989,
+      "distinct_rows": 989,
+      "duplicate_rows": 0,
+      "race_summaries": 1
+    },
+    {
+      "season": 2023,
+      "race": "Austrian Grand Prix",
+      "rows": 1514,
+      "distinct_rows": 1514,
+      "duplicate_rows": 0,
+      "race_summaries": 1
+    },
+    {
+      "season": 2023,
+      "race": "Azerbaijan Grand Prix",
+      "rows": 1015,
+      "distinct_rows": 1015,
+      "duplicate_rows": 0,
+      "race_summaries": 1
+    },
+    {
+      "season": 2023,
+      "race": "Bahrain Grand Prix",
+      "rows": 1195,
+      "distinct_rows": 1195,
+      "duplicate_rows": 0,
+      "race_summaries": 1
+    },
+    {
+      "season": 2023,
+      "race": "Belgian Grand Prix",
+      "rows": 1858,
+      "distinct_rows": 929,
+      "duplicate_rows": 929,
+      "race_summaries": 2
+    },
+    {
+      "season": 2023,
+      "race": "British Grand Prix",
+      "rows": 1055,
+      "distinct_rows": 1055,
+      "duplicate_rows": 0,
+      "race_summaries": 1
+    },
+    {
+      "season": 2023,
+      "race": "Canadian Grand Prix",
+      "rows": 1420,
+      "distinct_rows": 1420,
+      "duplicate_rows": 0,
+      "race_summaries": 1
+    },
+    {
+      "season": 2023,
+      "race": "Dutch Grand Prix",
+      "rows": 1521,
+      "distinct_rows": 1521,
+      "duplicate_rows": 0,
+      "race_summaries": 1
+    },
+    {
+      "season": 2023,
+      "race": "Hungarian Grand Prix",
+      "rows": 1364,
+      "distinct_rows": 1364,
+      "duplicate_rows": 0,
+      "race_summaries": 1
+    },
+    {
+      "season": 2023,
+      "race": "Italian Grand Prix",
+      "rows": 1038,
+      "distinct_rows": 1038,
+      "duplicate_rows": 0,
+      "race_summaries": 1
+    },
+    {
+      "season": 2023,
+      "race": "Japanese Grand Prix",
+      "rows": 931,
+      "distinct_rows": 931,
+      "duplicate_rows": 0,
+      "race_summaries": 1
+    },
+    {
+      "season": 2023,
+      "race": "Las Vegas Grand Prix",
+      "rows": 961,
+      "distinct_rows": 961,
+      "duplicate_rows": 0,
+      "race_summaries": 1
+    },
+    {
+      "season": 2023,
+      "race": "Mexico City Grand Prix",
+      "rows": 1363,
+      "distinct_rows": 1363,
+      "duplicate_rows": 0,
+      "race_summaries": 1
+    },
+    {
+      "season": 2023,
+      "race": "Miami Grand Prix",
+      "rows": 1219,
+      "distinct_rows": 1219,
+      "duplicate_rows": 0,
+      "race_summaries": 1
+    },
+    {
+      "season": 2023,
+      "race": "Monaco Grand Prix",
+      "rows": 1623,
+      "distinct_rows": 1623,
+      "duplicate_rows": 0,
+      "race_summaries": 1
+    },
+    {
+      "season": 2023,
+      "race": "Qatar Grand Prix",
+      "rows": 1146,
+      "distinct_rows": 1146,
+      "duplicate_rows": 0,
+      "race_summaries": 1
+    },
+    {
+      "season": 2023,
+      "race": "Saudi Arabian Grand Prix",
+      "rows": 1012,
+      "distinct_rows": 1012,
+      "duplicate_rows": 0,
+      "race_summaries": 1
+    },
+    {
+      "season": 2023,
+      "race": "Singapore Grand Prix",
+      "rows": 1151,
+      "distinct_rows": 1151,
+      "duplicate_rows": 0,
+      "race_summaries": 1
+    },
+    {
+      "season": 2023,
+      "race": "Spanish Grand Prix",
+      "rows": 1438,
+      "distinct_rows": 1438,
+      "duplicate_rows": 0,
+      "race_summaries": 1
+    },
+    {
+      "season": 2023,
+      "race": "São Paulo Grand Prix",
+      "rows": 1225,
+      "distinct_rows": 1225,
+      "duplicate_rows": 0,
+      "race_summaries": 1
+    },
+    {
+      "season": 2023,
+      "race": "United States Grand Prix",
+      "rows": 1127,
+      "distinct_rows": 1127,
+      "duplicate_rows": 0,
+      "race_summaries": 1
+    },
+    {
+      "season": 2024,
+      "race": "Abu Dhabi Grand Prix",
+      "rows": 1127,
+      "distinct_rows": 1127,
+      "duplicate_rows": 0,
+      "race_summaries": 1
+    },
+    {
+      "season": 2024,
+      "race": "Australian Grand Prix",
+      "rows": 1106,
+      "distinct_rows": 1106,
+      "duplicate_rows": 0,
+      "race_summaries": 1
+    },
+    {
+      "season": 2024,
+      "race": "Austrian Grand Prix",
+      "rows": 3068,
+      "distinct_rows": 1534,
+      "duplicate_rows": 1534,
+      "race_summaries": 2
+    },
+    {
+      "season": 2024,
+      "race": "Azerbaijan Grand Prix",
+      "rows": 1028,
+      "distinct_rows": 1028,
+      "duplicate_rows": 0,
+      "race_summaries": 1
+    },
+    {
+      "season": 2024,
+      "race": "Bahrain Grand Prix",
+      "rows": 1253,
+      "distinct_rows": 1253,
+      "duplicate_rows": 0,
+      "race_summaries": 1
+    },
+    {
+      "season": 2024,
+      "race": "Belgian Grand Prix",
+      "rows": 949,
+      "distinct_rows": 949,
+      "duplicate_rows": 0,
+      "race_summaries": 1
+    },
+    {
+      "season": 2024,
+      "race": "Canadian Grand Prix",
+      "rows": 1392,
+      "distinct_rows": 1392,
+      "duplicate_rows": 0,
+      "race_summaries": 1
+    },
+    {
+      "season": 2024,
+      "race": "Chinese Grand Prix",
+      "rows": 1128,
+      "distinct_rows": 1128,
+      "duplicate_rows": 0,
+      "race_summaries": 1
+    },
+    {
+      "season": 2024,
+      "race": "Dutch Grand Prix",
+      "rows": 1519,
+      "distinct_rows": 1519,
+      "duplicate_rows": 0,
+      "race_summaries": 1
+    },
+    {
+      "season": 2024,
+      "race": "Emilia Romagna Grand Prix",
+      "rows": 1330,
+      "distinct_rows": 1330,
+      "duplicate_rows": 0,
+      "race_summaries": 1
+    },
+    {
+      "season": 2024,
+      "race": "Hungarian Grand Prix",
+      "rows": 1476,
+      "distinct_rows": 1476,
+      "duplicate_rows": 0,
+      "race_summaries": 1
+    },
+    {
+      "season": 2024,
+      "race": "Italian Grand Prix",
+      "rows": 1109,
+      "distinct_rows": 1109,
+      "duplicate_rows": 0,
+      "race_summaries": 1
+    },
+    {
+      "season": 2024,
+      "race": "Japanese Grand Prix",
+      "rows": 1004,
+      "distinct_rows": 1004,
+      "duplicate_rows": 0,
+      "race_summaries": 1
+    },
+    {
+      "season": 2024,
+      "race": "Las Vegas Grand Prix",
+      "rows": 1056,
+      "distinct_rows": 1056,
+      "duplicate_rows": 0,
+      "race_summaries": 1
+    },
+    {
+      "season": 2024,
+      "race": "Mexico City Grand Prix",
+      "rows": 1294,
+      "distinct_rows": 1294,
+      "duplicate_rows": 0,
+      "race_summaries": 1
+    },
+    {
+      "season": 2024,
+      "race": "Miami Grand Prix",
+      "rows": 1203,
+      "distinct_rows": 1203,
+      "duplicate_rows": 0,
+      "race_summaries": 1
+    },
+    {
+      "season": 2024,
+      "race": "Monaco Grand Prix",
+      "rows": 1293,
+      "distinct_rows": 1293,
+      "duplicate_rows": 0,
+      "race_summaries": 1
+    },
+    {
+      "season": 2024,
+      "race": "Qatar Grand Prix",
+      "rows": 1036,
+      "distinct_rows": 1036,
+      "duplicate_rows": 0,
+      "race_summaries": 1
+    },
+    {
+      "season": 2024,
+      "race": "Saudi Arabian Grand Prix",
+      "rows": 951,
+      "distinct_rows": 951,
+      "duplicate_rows": 0,
+      "race_summaries": 1
+    },
+    {
+      "season": 2024,
+      "race": "Singapore Grand Prix",
+      "rows": 1263,
+      "distinct_rows": 1263,
+      "duplicate_rows": 0,
+      "race_summaries": 1
+    },
+    {
+      "season": 2024,
+      "race": "Spanish Grand Prix",
+      "rows": 1435,
+      "distinct_rows": 1435,
+      "duplicate_rows": 0,
+      "race_summaries": 1
+    },
+    {
+      "season": 2024,
+      "race": "São Paulo Grand Prix",
+      "rows": 1197,
+      "distinct_rows": 1197,
+      "duplicate_rows": 0,
+      "race_summaries": 1
+    },
+    {
+      "season": 2024,
+      "race": "United States Grand Prix",
+      "rows": 1117,
+      "distinct_rows": 1117,
+      "duplicate_rows": 0,
+      "race_summaries": 1
+    },
+    {
+      "season": 2025,
+      "race": "Abu Dhabi Grand Prix",
+      "rows": 1251,
+      "distinct_rows": 1251,
+      "duplicate_rows": 0,
+      "race_summaries": 1
+    },
+    {
+      "season": 2025,
+      "race": "Australian Grand Prix",
+      "rows": 974,
+      "distinct_rows": 974,
+      "duplicate_rows": 0,
+      "race_summaries": 1
+    },
+    {
+      "season": 2025,
+      "race": "Austrian Grand Prix",
+      "rows": 2452,
+      "distinct_rows": 1226,
+      "duplicate_rows": 1226,
+      "race_summaries": 2
+    },
+    {
+      "season": 2025,
+      "race": "Azerbaijan Grand Prix",
+      "rows": 988,
+      "distinct_rows": 988,
+      "duplicate_rows": 0,
+      "race_summaries": 1
+    },
+    {
+      "season": 2025,
+      "race": "Bahrain Grand Prix",
+      "rows": 1239,
+      "distinct_rows": 1239,
+      "duplicate_rows": 0,
+      "race_summaries": 1
+    },
+    {
+      "season": 2025,
+      "race": "Belgian Grand Prix",
+      "rows": 912,
+      "distinct_rows": 912,
+      "duplicate_rows": 0,
+      "race_summaries": 1
+    },
+    {
+      "season": 2025,
+      "race": "Canadian Grand Prix",
+      "rows": 1498,
+      "distinct_rows": 1498,
+      "duplicate_rows": 0,
+      "race_summaries": 1
+    },
+    {
+      "season": 2025,
+      "race": "Chinese Grand Prix",
+      "rows": 1155,
+      "distinct_rows": 1155,
+      "duplicate_rows": 0,
+      "race_summaries": 1
+    },
+    {
+      "season": 2025,
+      "race": "Dutch Grand Prix",
+      "rows": 1481,
+      "distinct_rows": 1481,
+      "duplicate_rows": 0,
+      "race_summaries": 1
+    },
+    {
+      "season": 2025,
+      "race": "Emilia Romagna Grand Prix",
+      "rows": 1319,
+      "distinct_rows": 1319,
+      "duplicate_rows": 0,
+      "race_summaries": 1
+    },
+    {
+      "season": 2025,
+      "race": "Hungarian Grand Prix",
+      "rows": 1467,
+      "distinct_rows": 1467,
+      "duplicate_rows": 0,
+      "race_summaries": 1
+    },
+    {
+      "season": 2025,
+      "race": "Italian Grand Prix",
+      "rows": 1051,
+      "distinct_rows": 1051,
+      "duplicate_rows": 0,
+      "race_summaries": 1
+    },
+    {
+      "season": 2025,
+      "race": "Japanese Grand Prix",
+      "rows": 1142,
+      "distinct_rows": 1142,
+      "duplicate_rows": 0,
+      "race_summaries": 1
+    },
+    {
+      "season": 2025,
+      "race": "Las Vegas Grand Prix",
+      "rows": 964,
+      "distinct_rows": 964,
+      "duplicate_rows": 0,
+      "race_summaries": 1
+    },
+    {
+      "season": 2025,
+      "race": "Mexico City Grand Prix",
+      "rows": 1357,
+      "distinct_rows": 1357,
+      "duplicate_rows": 0,
+      "race_summaries": 1
+    },
+    {
+      "season": 2025,
+      "race": "Miami Grand Prix",
+      "rows": 1078,
+      "distinct_rows": 1078,
+      "duplicate_rows": 0,
+      "race_summaries": 1
+    },
+    {
+      "season": 2025,
+      "race": "Monaco Grand Prix",
+      "rows": 1537,
+      "distinct_rows": 1537,
+      "duplicate_rows": 0,
+      "race_summaries": 1
+    },
+    {
+      "season": 2025,
+      "race": "Qatar Grand Prix",
+      "rows": 1184,
+      "distinct_rows": 1184,
+      "duplicate_rows": 0,
+      "race_summaries": 1
+    },
+    {
+      "season": 2025,
+      "race": "Saudi Arabian Grand Prix",
+      "rows": 935,
+      "distinct_rows": 935,
+      "duplicate_rows": 0,
+      "race_summaries": 1
+    },
+    {
+      "season": 2025,
+      "race": "Singapore Grand Prix",
+      "rows": 1316,
+      "distinct_rows": 1316,
+      "duplicate_rows": 0,
+      "race_summaries": 1
+    },
+    {
+      "season": 2025,
+      "race": "Spanish Grand Prix",
+      "rows": 1348,
+      "distinct_rows": 1348,
+      "duplicate_rows": 0,
+      "race_summaries": 1
+    },
+    {
+      "season": 2025,
+      "race": "São Paulo Grand Prix",
+      "rows": 1363,
+      "distinct_rows": 1363,
+      "duplicate_rows": 0,
+      "race_summaries": 1
+    },
+    {
+      "season": 2025,
+      "race": "United States Grand Prix",
+      "rows": 1149,
+      "distinct_rows": 1149,
+      "duplicate_rows": 0,
+      "race_summaries": 1
+    }
+  ]
+}
