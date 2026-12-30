@@ -1,0 +1,7 @@
+#!/bin/sh
+# Runs the tests before every push. Turn on once with:
+#   git config core.hooksPath .githooks
+for python in venv/Scripts/python.exe venv/bin/python; do
+    [ -x "$python" ] && exec "$python" -m pytest -q
+done
+exec python -m pytest -q

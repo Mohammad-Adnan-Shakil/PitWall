@@ -9,7 +9,7 @@ A full audit and repair. Details are in [POSTMORTEM.md](POSTMORTEM.md).
 - **Eval:** replaced, with correct answers read from the database
 - **API:** request limits, real health check, timeouts and safe error messages
 - **Frontend:** real example and counts, fixed the `/chat` 404, shows the API's error messages
-- **Tests:** added, and run on every push
+- **Tests:** added for ingestion, the agent, the eval and the API
 - **Removed:** old eval and its scores, unused scripts and dependencies
 
 ## July 2026

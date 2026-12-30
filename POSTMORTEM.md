@@ -78,6 +78,7 @@ The old scripts and results are in git history, up to commit `efe0e58`.
 
 - `/query` had no limits and allowed any origin. Errors returned raw exception text. `/health` always said OK.
 - Opening or refreshing `/chat` returned a 404 on the live site.
+- The live API was down when I audited it. All my free Render services share 750 hours a month, and they had used them up.
 - The API's requirements file had 163 packages, including PyTorch, which it no longer used. It now has 61.
 - The frontend had 13 known npm vulnerabilities. It now has 0.
 
@@ -98,7 +99,7 @@ I checked each audit finding before fixing it. Two did not hold up:
 ## What I do differently
 
 - Every number in the docs comes from a script in the repo, with its output saved.
-- Tests run on every push, including against a real Postgres.
+- Tests cover ingestion, refusals, eval scoring and the API, and a git hook runs them before every push.
 - Unknown input is an error, not a guess.
 - No score is saved from a run with errors or missing questions.
 - Examples shown to visitors are real output.
@@ -106,6 +107,8 @@ I checked each audit finding before fixing it. Two did not hold up:
 ## Known remaining debt
 
 - **Free quota.** The LLM allows 50 free requests a day, so the demo is limited to 20 questions a day.
+- **Tests do not run on GitHub yet.** The workflow is in the repo but only starts by hand. The four tests that need Postgres are skipped unless a test database is set, so the hook does not cover them.
+- **Free hosting is shared.** If other projects use up the monthly hours, the live demo stops until the next month.
 - **Limits are kept in memory** and reset when the server restarts.
 - **The eval is small.** 40 questions give wide error ranges, and I had seen some of them while building the agent.
 - **Correct answers and the agent use the same data**, so the eval cannot catch an error in FastF1's data.

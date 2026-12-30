@@ -1,7 +1,5 @@
 # Pitwall
 
-[![tests](https://github.com/Mohammad-Adnan-Shakil/PitWall/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/Mohammad-Adnan-Shakil/PitWall/actions/workflows/tests.yml)
-
 Ask questions about Formula 1 races from 2023 to 2025. Pitwall is an agentic RAG system: it looks up the race data your question needs, answers from that data, checks its own answer, and refuses when the data does not support one.
 
 **Live:** [pit-wall-lemon.vercel.app](https://pit-wall-lemon.vercel.app)
@@ -109,7 +107,11 @@ npm install
 npm run dev
 ```
 
-Tests: `pytest`. The four that need Postgres are skipped unless `TEST_DATABASE_URL` points to an empty database. GitHub Actions runs all of them on every push.
+Tests: `pytest`. The four that need Postgres are skipped unless `TEST_DATABASE_URL` points to an empty database. To run the tests before every push, turn on the hook once:
+
+```bash
+git config core.hooksPath .githooks
+```
 
 ## Author
 
