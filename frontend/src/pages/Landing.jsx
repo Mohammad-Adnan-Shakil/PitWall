@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import SonicWaveform from "../components/SonicWaveform";
+import { getStats } from "../api";
 
 const C = {
   bg: "#111318",
@@ -13,32 +14,35 @@ const C = {
   statBg: "#0D0F14",
 };
 
-const STATS = [
-  { value: 85930, label: "Embedded Chunks" },
-  { value: 70, label: "Races Indexed" },
-  { value: 3, label: "Seasons (2023\u20132025)" },
-  { value: 0.815, label: "Faithfulness Score", decimals: 3 },
+// Checked against reports/data_audit_after.json. Replaced by live counts from
+// the API's /stats once the server answers.
+const VERIFIED_STATS = { chunks: 84170, races: 70, first_season: 2023, last_season: 2025 };
+
+const toStatList = (s) => [
+  { value: s.chunks, label: "Embedded Chunks" },
+  { value: s.races, label: "Races Indexed" },
+  { value: s.last_season - s.first_season + 1, label: `Seasons (${s.first_season}\u2013${s.last_season})` },
 ];
 
 const STEPS = [
-  { num: "01", title: "Ask", desc: "Ask any F1 question in plain English." },
-  { num: "02", title: "Agent Classifies", desc: "The agent determines the question type — comparison, strategy, result, or general." },
-  { num: "03", title: "Targeted Retrieval", desc: "Only the most relevant chunks are retrieved per driver, race, and compound." },
-  { num: "04", title: "Verified Answer", desc: "Every answer is grounded in real data and verified before delivery." },
+  { num: "01", title: "Ask", desc: "Ask about a race, season or driver in plain English." },
+  { num: "02", title: "Agent Classifies", desc: "The agent works out the race, season, drivers and type of question." },
+  { num: "03", title: "Targeted Retrieval", desc: "Exact lookups pull the rows for that race or driver. Vector search steps in if they aren't enough." },
+  { num: "04", title: "Checked Answer", desc: "A second AI pass checks the answer against the data. If a claim isn't supported, Pitwall refuses." },
 ];
 
 const WHY_POINTS = [
-  { icon: "→", label: "Not a chatbot", desc: "Pitwall doesn't generate answers from model memory. Every answer is grounded in real FastF1 timing data from 70 races across 2023–2025." },
-  { icon: "✗", label: "Not a search engine", desc: "It doesn't return links. It reads the data, reasons over it, and gives you a direct answer with the source chunks it used." },
-  { icon: "◈", label: "Measurably accurate", desc: "Evaluated on a 30-question test set.", metrics: true },
+  { icon: "→", label: "Not a chatbot", desc: "Pitwall is built to answer from FastF1 race data covering 70 races across 2023–2025, not from what the model remembers." },
+  { icon: "✗", label: "Not a search engine", desc: "It doesn't return links. It reads the data and gives you a direct answer, with the source chunks it used." },
+  { icon: "◈", label: "Knows when to say no", desc: "If the question is outside its data, or the answer fails its fact-check, Pitwall tells you instead of guessing." },
 ];
 
 const TECH_CHIPS = [
-  "LangGraph", "FastF1", "pgvector", "Groq", "sentence-transformers",
-  "FastAPI", "PostgreSQL", "React", "LangChain", "RAGAS",
+  "LangGraph", "FastF1", "pgvector", "fastembed", "OpenRouter",
+  "FastAPI", "PostgreSQL", "Neon", "React",
 ];
 
-function useCountUp(target, duration = 1500, decimals = 0) {
+function useCountUp(target, duration = 1500) {
   const [count, setCount] = useState(0);
   const [started, setStarted] = useState(false);
   const ref = useRef(null);
@@ -72,11 +76,11 @@ function useCountUp(target, duration = 1500, decimals = 0) {
 }
 
 function AnimatedStat({ stat }) {
-  const { count, ref } = useCountUp(stat.value, 1500, stat.decimals || 0);
+  const { count, ref } = useCountUp(stat.value);
   return (
     <div ref={ref} style={{ textAlign: "center", flex: 1, minWidth: 0, padding: "0.5rem" }}>
       <div style={{ fontFamily: "Rajdhani, sans-serif", fontWeight: 700, fontSize: "2.5rem", color: C.accent, lineHeight: 1.1 }}>
-        {stat.decimals ? count.toFixed(stat.decimals) : Math.round(count).toLocaleString()}
+        {Math.round(count).toLocaleString("en-US")}
       </div>
       <div style={{ fontFamily: "JetBrains Mono, monospace", fontSize: "0.65rem", color: C.muted, marginTop: "0.25rem", letterSpacing: "0.05em" }}>
         {stat.label}
@@ -109,6 +113,15 @@ export default function Landing() {
   const navigate = useNavigate();
   const stepsContainerRef = useRef(null);
   const [stepsVisible, setStepsVisible] = useState(false);
+  const [stats, setStats] = useState(VERIFIED_STATS);
+  const statList = toStatList(stats);
+
+  // Also wakes the free server, so it is ready when the visitor opens the chat.
+  useEffect(() => {
+    let active = true;
+    getStats().then((live) => { if (active && live) setStats(live); });
+    return () => { active = false; };
+  }, []);
 
   useEffect(() => {
     const el = stepsContainerRef.current;
@@ -169,7 +182,7 @@ export default function Landing() {
             <span style={{ color: C.accent }}>GET REAL ANSWERS.</span>
           </h1>
           <p style={{ color: C.muted, fontSize: "1.1rem", maxWidth: "600px", margin: "0 auto 2rem", lineHeight: 1.6 }}>
-            84,174 embedded chunks. 70 races. 3 seasons. Zero hallucinations.
+            {stats.races} races. {statList[2].value} seasons. {stats.chunks.toLocaleString("en-US")} chunks of real race data, with sources you can check.
           </p>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "1rem", flexWrap: "wrap" }}>
             <button onClick={() => navigate("/chat")} style={{
@@ -199,10 +212,10 @@ export default function Landing() {
       {/* ─── STATS STRIP ─── */}
       <FadeSection style={{ background: C.statBg, borderTop: `1px solid rgba(0,212,255,0.08)`, borderBottom: `1px solid rgba(0,212,255,0.08)`, padding: "2.5rem 2rem" }}>
         <div style={{ maxWidth: "1000px", margin: "0 auto", display: "flex", justifyContent: "space-around", alignItems: "center", gap: "1rem", flexWrap: "wrap" }}>
-          {STATS.map((stat, i) => (
+          {statList.map((stat, i) => (
             <div key={stat.label} style={{ display: "flex", alignItems: "center", gap: "1rem", flex: 1, minWidth: 0 }}>
               <AnimatedStat stat={stat} />
-              {i < STATS.length - 1 && (
+              {i < statList.length - 1 && (
                 <div style={{ width: "1px", height: "3rem", background: "rgba(0,212,255,0.12)", flexShrink: 0 }} />
               )}
             </div>
@@ -283,12 +296,6 @@ export default function Landing() {
                   <h3 style={{ fontFamily: "Rajdhani, sans-serif", fontWeight: 700, fontSize: "1.1rem", marginBottom: "0.35rem" }}>{pt.label}</h3>
                   <p style={{ color: C.muted, fontSize: "0.9rem", lineHeight: 1.6 }}>
                     {pt.desc}
-                    {pt.metrics && (
-                      <span style={{ display: "inline-flex", gap: "0.5rem", marginLeft: "0.5rem", verticalAlign: "middle" }}>
-                        <span style={{ fontFamily: "JetBrains Mono, monospace", fontSize: "0.65rem", color: C.accent, padding: "0.15rem 0.5rem", borderRadius: "4px", border: `1px solid ${C.border}`, background: "rgba(0,212,255,0.06)" }}>Faithfulness: 0.815</span>
-                        <span style={{ fontFamily: "JetBrains Mono, monospace", fontSize: "0.65rem", color: C.accent, padding: "0.15rem 0.5rem", borderRadius: "4px", border: `1px solid ${C.border}`, background: "rgba(0,212,255,0.06)" }}>Context precision: 0.812</span>
-                      </span>
-                    )}
                   </p>
                 </div>
               </div>
@@ -300,7 +307,7 @@ export default function Landing() {
       {/* ─── LIVE DEMO ─── */}
       <section id="demo" style={{ padding: "8rem 2rem" }}>
         <FadeSection style={{ maxWidth: "900px", margin: "0 auto", textAlign: "center" }}>
-          <div style={{ fontFamily: "JetBrains Mono, monospace", fontSize: "0.7rem", color: C.accent, letterSpacing: "0.2em", marginBottom: "1rem" }}>LIVE DEMO</div>
+          <div style={{ fontFamily: "JetBrains Mono, monospace", fontSize: "0.7rem", color: C.accent, letterSpacing: "0.2em", marginBottom: "1rem" }}>EXAMPLE</div>
           <h2 style={{ fontFamily: "Rajdhani, sans-serif", fontWeight: 700, fontSize: "clamp(2rem, 5vw, 3.5rem)", marginBottom: "3rem" }}>
             See it in action
           </h2>
@@ -327,12 +334,12 @@ export default function Landing() {
               {/* Assistant bubble */}
               <div style={{ display: "flex", justifyContent: "flex-start" }}>
                 <div style={{ maxWidth: "85%", padding: "0.6rem 0.9rem", borderRadius: "12px 12px 12px 4px", background: "rgba(0,212,255,0.05)", border: "1px solid rgba(0,212,255,0.15)", color: C.text, fontSize: "0.8rem", lineHeight: 1.6 }}>
-                  <strong>Verstappen</strong> ran a two-stop strategy: <strong style={{color:"#FF3B3B"}}>SOFT</strong> → <strong style={{color:"#FFD700"}}>MEDIUM</strong> → <strong style={{color:"#FF3B3B"}}>SOFT</strong>, with stops on laps 12 and 28. <strong>Norris</strong> ran <strong style={{color:"#FFD700"}}>MEDIUM</strong> → <strong style={{color:"#E0E0E0"}}>HARD</strong> → <strong style={{color:"#FF3B3B"}}>SOFT</strong>, stopping on laps 14 and 30. Verstappen's shorter first stint on SOFT gave him track position.
+                  <strong>Verstappen</strong> ran a two-stop strategy: <strong style={{color:"#FF3B3B"}}>SOFT</strong> → <strong style={{color:"#FFD700"}}>MEDIUM</strong> → <strong style={{color:"#FF3B3B"}}>SOFT</strong>, stopping on laps 14 and 30. <strong>Norris</strong> ran <strong style={{color:"#FFD700"}}>MEDIUM</strong> → <strong style={{color:"#E0E0E0"}}>HARD</strong> → <strong style={{color:"#FF3B3B"}}>SOFT</strong>, stopping on laps 5 and 17. Verstappen won from P6, and Norris finished P7.
                 </div>
               </div>
               {/* Metadata */}
               <div style={{ fontFamily: "JetBrains Mono, monospace", fontSize: "0.55rem", color: C.muted, display: "flex", gap: "0.5rem", paddingLeft: "0.5rem" }}>
-                <span>comparison</span><span>2 attempts</span><span>2847ms</span>
+                <span>comparison</span><span>1 attempt</span><span>17.0s</span>
               </div>
             </div>
             {/* Right: strategy bars */}
@@ -357,7 +364,7 @@ export default function Landing() {
             </div>
           </div>
           <div style={{ padding: "0.6rem 1rem", borderTop: `1px solid ${C.border}`, fontFamily: "JetBrains Mono, monospace", fontSize: "0.6rem", color: C.muted, textAlign: "center" }}>
-            Live example — click TRY IT to ask your own questions
+            A real Pitwall answer, shortened. Click TRY IT to ask your own questions.
           </div>
         </FadeSection>
       </section>
@@ -369,7 +376,7 @@ export default function Landing() {
           <h2 style={{ fontFamily: "Rajdhani, sans-serif", fontWeight: 700, fontSize: "clamp(2rem, 5vw, 3.5rem)", marginBottom: "0.75rem" }}>
             Ready to ask Pitwall?
           </h2>
-          <p style={{ color: C.muted, marginBottom: "2rem" }}>No sign up. No API key. Just ask.</p>
+          <p style={{ color: C.muted, marginBottom: "2rem" }}>No sign up. Free demo, with a daily question limit.</p>
           <button onClick={() => navigate("/chat")} style={{
             background: C.accent, color: C.bg, fontWeight: 700, fontSize: "1.25rem",
             padding: "1rem 2.5rem", borderRadius: "8px", border: "none",
