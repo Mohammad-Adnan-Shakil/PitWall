@@ -1,11 +1,24 @@
 services:
   - type: web
     name: pitwall-api
-    env: python
+    runtime: python
+    plan: free
     buildCommand: pip install -r requirements.txt
-    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    # One process: the request limits are counted in memory.
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT --workers 1
+    # Not /health: a database outage should not make Render restart the API,
+    # and a check every few seconds would keep the Neon database awake.
+    healthCheckPath: /live
     envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.10
       - key: PITWALL_DB_URL
         sync: false
       - key: OPENROUTER_API_KEY
         sync: false
+      # The frontend's address, e.g. https://example.vercel.app
+      - key: ALLOWED_ORIGINS
+        sync: false
+      # Render sits behind Cloudflare, so CF-Connecting-IP can be trusted here.
+      - key: TRUST_CF_HEADER
+        value: "1"
