@@ -1,0 +1,392 @@
+[
+  {
+    "id": "q01",
+    "type": "factual",
+    "answerable": true,
+    "question": "What was Hamilton's finishing position in the 2024 Bahrain Grand Prix?",
+    "ground_truth": "Lewis Hamilton finished P7.",
+    "evidence": [
+      "HAM finished the 2024 Bahrain Grand Prix in P7, starting from P9 on the grid, scoring 6 points. Race status: Finished. Tire strategy: SOFT → HARD → HARD. Total pit stops: 2."
+    ]
+  },
+  {
+    "id": "q02",
+    "type": "factual",
+    "answerable": true,
+    "question": "How many points did Leclerc score in the 2024 Australian Grand Prix?",
+    "ground_truth": "Charles Leclerc scored 19 points (finished P2).",
+    "evidence": [
+      "LEC finished the 2024 Australian Grand Prix in P2, starting from P4 on the grid, scoring 19 points. Race status: Finished. Tire strategy: MEDIUM → HARD → HARD. Total pit stops: 2."
+    ]
+  },
+  {
+    "id": "q03",
+    "type": "factual",
+    "answerable": true,
+    "question": "What grid position did Verstappen start from in the 2023 Belgian Grand Prix?",
+    "ground_truth": "Max Verstappen started from P6.",
+    "evidence": [
+      "VER finished the 2023 Belgian Grand Prix in P1, starting from P6 on the grid, scoring 25 points. Race status: Finished. Tire strategy: SOFT → MEDIUM → SOFT. Total pit stops: 2."
+    ]
+  },
+  {
+    "id": "q04",
+    "type": "factual",
+    "answerable": true,
+    "question": "What was Norris's finishing position in the 2024 Singapore Grand Prix?",
+    "ground_truth": "Lando Norris finished P1.",
+    "evidence": [
+      "NOR finished the 2024 Singapore Grand Prix in P1, starting from P1 on the grid, scoring 25 points. Race status: Finished. Tire strategy: MEDIUM → HARD. Total pit stops: 1."
+    ]
+  },
+  {
+    "id": "q05",
+    "type": "factual",
+    "answerable": true,
+    "question": "How many pit stops did Verstappen make in the 2023 Belgian Grand Prix?",
+    "ground_truth": "Max Verstappen made 2 pit stops.",
+    "evidence": [
+      "VER finished the 2023 Belgian Grand Prix in P1, starting from P6 on the grid, scoring 25 points. Race status: Finished. Tire strategy: SOFT → MEDIUM → SOFT. Total pit stops: 2."
+    ]
+  },
+  {
+    "id": "q06",
+    "type": "factual",
+    "answerable": true,
+    "question": "What was Piastri's finishing position in the 2024 Hungarian Grand Prix?",
+    "ground_truth": "Oscar Piastri finished P1.",
+    "evidence": [
+      "PIA finished the 2024 Hungarian Grand Prix in P1, starting from P2 on the grid, scoring 25 points. Race status: Finished. Tire strategy: MEDIUM → HARD → MEDIUM. Total pit stops: 2."
+    ]
+  },
+  {
+    "id": "q07",
+    "type": "factual",
+    "answerable": true,
+    "question": "What was Leclerc's fastest lap in the 2024 Italian Grand Prix?",
+    "ground_truth": "Charles Leclerc's fastest lap was 01:23.226, on lap 33.",
+    "evidence": [
+      "On lap 33 of the 2024 Italian Grand Prix, LEC was running in P2 with a lap time of 01:23.226, on HARD tires (18 laps old). Track status code: 1."
+    ]
+  },
+  {
+    "id": "q08",
+    "type": "race_result",
+    "answerable": true,
+    "question": "Who won the 2023 Monaco Grand Prix?",
+    "ground_truth": "Max Verstappen won, with Fernando Alonso second and Esteban Ocon third.",
+    "evidence": [
+      "The 2023 Monaco Grand Prix was won by VER, with ALO in P2 and OCO in P3. Weather: rain was recorded in 26 of 176 weather readings, intermediate or wet tires were used, average track temperature 39.3°C. The race had 0 safety car periods, 0 virtual safety car periods and 0 red flags."
+    ]
+  },
+  {
+    "id": "q09",
+    "type": "race_result",
+    "answerable": true,
+    "question": "Who won the 2024 British Grand Prix?",
+    "ground_truth": "Lewis Hamilton won, with Max Verstappen second and Lando Norris third.",
+    "evidence": [
+      "The 2024 British Grand Prix was won by HAM, with VER in P2 and NOR in P3. Weather: rain was recorded in 51 of 147 weather readings, intermediate or wet tires were used, average track temperature 27.7°C. The race had 0 safety car periods, 0 virtual safety car periods and 0 red flags."
+    ]
+  },
+  {
+    "id": "q10",
+    "type": "race_result",
+    "answerable": true,
+    "question": "Who won the 2025 Australian Grand Prix?",
+    "ground_truth": "Lando Norris won, with Max Verstappen second and George Russell third.",
+    "evidence": [
+      "The 2025 Australian Grand Prix was won by NOR, with VER in P2 and RUS in P3. Weather: rain was recorded in 58 of 178 weather readings, intermediate or wet tires were used, average track temperature 18.9°C. The race had 3 safety car periods, 0 virtual safety car periods and 0 red flags."
+    ]
+  },
+  {
+    "id": "q11",
+    "type": "race_result",
+    "answerable": true,
+    "question": "Who was on the podium at the 2024 Singapore Grand Prix?",
+    "ground_truth": "Lando Norris won, with Max Verstappen second and Oscar Piastri third.",
+    "evidence": [
+      "The 2024 Singapore Grand Prix was won by NOR, with VER in P2 and PIA in P3. Weather: no rain was recorded, only dry-weather tires were used, average track temperature 36.4°C. The race had 0 safety car periods, 0 virtual safety car periods and 0 red flags."
+    ]
+  },
+  {
+    "id": "q12",
+    "type": "race_result",
+    "answerable": true,
+    "question": "Who won the 2023 Dutch Grand Prix?",
+    "ground_truth": "Max Verstappen won, with Fernando Alonso second and Pierre Gasly third.",
+    "evidence": [
+      "The 2023 Dutch Grand Prix was won by VER, with ALO in P2 and GAS in P3. Weather: rain was recorded in 48 of 209 weather readings, intermediate or wet tires were used, average track temperature 24.9°C. The race had 2 safety car periods, 1 virtual safety car period and 1 red flag."
+    ]
+  },
+  {
+    "id": "q13",
+    "type": "race_result",
+    "answerable": true,
+    "question": "Who won the 2025 British Grand Prix?",
+    "ground_truth": "Lando Norris won, with Oscar Piastri second and Nico Hülkenberg third.",
+    "evidence": [
+      "The 2025 British Grand Prix was won by NOR, with PIA in P2 and HUL in P3. Weather: rain was recorded in 28 of 155 weather readings, intermediate or wet tires were used, average track temperature 23.6°C. The race had 2 safety car periods, 2 virtual safety car periods and 0 red flags."
+    ]
+  },
+  {
+    "id": "q14",
+    "type": "race_result",
+    "answerable": true,
+    "question": "Who won the 2025 race at Interlagos?",
+    "ground_truth": "Lando Norris won, with Andrea Kimi Antonelli second and Max Verstappen third.",
+    "evidence": [
+      "The 2025 São Paulo Grand Prix was won by NOR, with ANT in P2 and VER in P3. Weather: no rain was recorded, only dry-weather tires were used, average track temperature 30.7°C. The race had 1 safety car period, 1 virtual safety car period and 0 red flags."
+    ]
+  },
+  {
+    "id": "q15",
+    "type": "comparison",
+    "answerable": true,
+    "question": "How did Verstappen's tire strategy differ from Norris in the 2023 Belgian Grand Prix?",
+    "ground_truth": "Max Verstappen's tire strategy was SOFT → MEDIUM → SOFT. Lando Norris's tire strategy was MEDIUM → HARD → SOFT.",
+    "evidence": [
+      "VER finished the 2023 Belgian Grand Prix in P1, starting from P6 on the grid, scoring 25 points. Race status: Finished. Tire strategy: SOFT → MEDIUM → SOFT. Total pit stops: 2.",
+      "NOR finished the 2023 Belgian Grand Prix in P7, starting from P7 on the grid, scoring 6 points. Race status: Finished. Tire strategy: MEDIUM → HARD → SOFT. Total pit stops: 2."
+    ]
+  },
+  {
+    "id": "q16",
+    "type": "comparison",
+    "answerable": true,
+    "question": "How did Hamilton's race strategy compare to Russell in the 2024 British Grand Prix?",
+    "ground_truth": "Lewis Hamilton's tire strategy was MEDIUM → INTERMEDIATE → SOFT. George Russell's tire strategy was MEDIUM → INTERMEDIATE. Lewis Hamilton finished P1. George Russell was not classified (Retired).",
+    "evidence": [
+      "HAM finished the 2024 British Grand Prix in P1, starting from P2 on the grid, scoring 25 points. Race status: Finished. Tire strategy: MEDIUM → INTERMEDIATE → SOFT. Total pit stops: 2.",
+      "RUS was not classified in the 2024 British Grand Prix, starting from P1 on the grid, scoring 0 points. Race status: Retired. Tire strategy: MEDIUM → INTERMEDIATE. Total pit stops: 1.",
+      "HAM finished the 2024 British Grand Prix in P1, starting from P2 on the grid, scoring 25 points. Race status: Finished. Tire strategy: MEDIUM → INTERMEDIATE → SOFT. Total pit stops: 2.",
+      "RUS was not classified in the 2024 British Grand Prix, starting from P1 on the grid, scoring 0 points. Race status: Retired. Tire strategy: MEDIUM → INTERMEDIATE. Total pit stops: 1."
+    ]
+  },
+  {
+    "id": "q17",
+    "type": "comparison",
+    "answerable": true,
+    "question": "How did Leclerc's finishing position compare to Sainz in the 2024 Australian Grand Prix?",
+    "ground_truth": "Charles Leclerc finished P2. Carlos Sainz finished P1.",
+    "evidence": [
+      "LEC finished the 2024 Australian Grand Prix in P2, starting from P4 on the grid, scoring 19 points. Race status: Finished. Tire strategy: MEDIUM → HARD → HARD. Total pit stops: 2.",
+      "SAI finished the 2024 Australian Grand Prix in P1, starting from P2 on the grid, scoring 25 points. Race status: Finished. Tire strategy: MEDIUM → HARD → HARD. Total pit stops: 2."
+    ]
+  },
+  {
+    "id": "q18",
+    "type": "comparison",
+    "answerable": true,
+    "question": "How did Verstappen's points compare to Norris in the 2024 Singapore Grand Prix?",
+    "ground_truth": "Max Verstappen scored 18 points (finished P2). Lando Norris scored 25 points (finished P1).",
+    "evidence": [
+      "VER finished the 2024 Singapore Grand Prix in P2, starting from P2 on the grid, scoring 18 points. Race status: Finished. Tire strategy: MEDIUM → HARD. Total pit stops: 1.",
+      "NOR finished the 2024 Singapore Grand Prix in P1, starting from P1 on the grid, scoring 25 points. Race status: Finished. Tire strategy: MEDIUM → HARD. Total pit stops: 1."
+    ]
+  },
+  {
+    "id": "q19",
+    "type": "comparison",
+    "answerable": true,
+    "question": "How did Piastri's tire strategy differ from Norris in the 2024 Hungarian Grand Prix?",
+    "ground_truth": "Oscar Piastri's tire strategy was MEDIUM → HARD → MEDIUM. Lando Norris's tire strategy was MEDIUM → HARD → MEDIUM.",
+    "evidence": [
+      "PIA finished the 2024 Hungarian Grand Prix in P1, starting from P2 on the grid, scoring 25 points. Race status: Finished. Tire strategy: MEDIUM → HARD → MEDIUM. Total pit stops: 2.",
+      "NOR finished the 2024 Hungarian Grand Prix in P2, starting from P1 on the grid, scoring 18 points. Race status: Finished. Tire strategy: MEDIUM → HARD → MEDIUM. Total pit stops: 2."
+    ]
+  },
+  {
+    "id": "q20",
+    "type": "comparison",
+    "answerable": true,
+    "question": "How did Alonso's finishing position compare to Hamilton in the 2023 Monaco Grand Prix?",
+    "ground_truth": "Fernando Alonso finished P2. Lewis Hamilton finished P4.",
+    "evidence": [
+      "ALO finished the 2023 Monaco Grand Prix in P2, starting from P2 on the grid, scoring 18 points. Race status: Finished. Tire strategy: HARD → MEDIUM → INTERMEDIATE. Total pit stops: 2.",
+      "HAM finished the 2023 Monaco Grand Prix in P4, starting from P5 on the grid, scoring 13 points. Race status: Finished. Tire strategy: MEDIUM → HARD → INTERMEDIATE. Total pit stops: 2."
+    ]
+  },
+  {
+    "id": "q21",
+    "type": "strategy",
+    "answerable": true,
+    "question": "What tire compound did Verstappen start on in the 2023 Belgian Grand Prix?",
+    "ground_truth": "Max Verstappen started on SOFT tires.",
+    "evidence": [
+      "VER finished the 2023 Belgian Grand Prix in P1, starting from P6 on the grid, scoring 25 points. Race status: Finished. Tire strategy: SOFT → MEDIUM → SOFT. Total pit stops: 2."
+    ]
+  },
+  {
+    "id": "q22",
+    "type": "strategy",
+    "answerable": true,
+    "question": "How many pit stops did Leclerc make in the 2024 Australian Grand Prix?",
+    "ground_truth": "Charles Leclerc made 2 pit stops.",
+    "evidence": [
+      "LEC finished the 2024 Australian Grand Prix in P2, starting from P4 on the grid, scoring 19 points. Race status: Finished. Tire strategy: MEDIUM → HARD → HARD. Total pit stops: 2."
+    ]
+  },
+  {
+    "id": "q23",
+    "type": "strategy",
+    "answerable": true,
+    "question": "What was Verstappen's tire strategy in the 2024 Bahrain Grand Prix?",
+    "ground_truth": "Max Verstappen's tire strategy was SOFT → HARD → SOFT.",
+    "evidence": [
+      "VER finished the 2024 Bahrain Grand Prix in P1, starting from P1 on the grid, scoring 26 points. Race status: Finished. Tire strategy: SOFT → HARD → SOFT. Total pit stops: 2."
+    ]
+  },
+  {
+    "id": "q24",
+    "type": "strategy",
+    "answerable": true,
+    "question": "On which laps did Hamilton pit in the 2024 Belgian Grand Prix?",
+    "ground_truth": "Lewis Hamilton pitted on lap 11 (MEDIUM to HARD) and lap 26 (HARD to HARD).",
+    "evidence": [
+      "HAM pitted on lap 11 of the 2024 Belgian Grand Prix, changing from MEDIUM to HARD tires.",
+      "HAM pitted on lap 26 of the 2024 Belgian Grand Prix, changing to another set of HARD tires."
+    ]
+  },
+  {
+    "id": "q25",
+    "type": "strategy",
+    "answerable": true,
+    "question": "What tires did Norris finish the 2024 Singapore Grand Prix on?",
+    "ground_truth": "Lando Norris finished on HARD tires.",
+    "evidence": [
+      "NOR finished the 2024 Singapore Grand Prix in P1, starting from P1 on the grid, scoring 25 points. Race status: Finished. Tire strategy: MEDIUM → HARD. Total pit stops: 1."
+    ]
+  },
+  {
+    "id": "q26",
+    "type": "strategy",
+    "answerable": true,
+    "question": "Who had the longest stint on medium tires in the 2025 Hungarian Grand Prix?",
+    "ground_truth": "Gabriel Bortoleto (laps 1 to 40) and Liam Lawson (laps 1 to 40) had the longest MEDIUM stint, at 40 laps.",
+    "evidence": [
+      "In the 2025 Hungarian Grand Prix, BOR ran a stint on MEDIUM tires from lap 1 to lap 40 (40 laps). Average lap time over 38 clean green-flag laps was 01:23.185, with lap times holding steady (not corrected for fuel load).",
+      "In the 2025 Hungarian Grand Prix, LAW ran a stint on MEDIUM tires from lap 1 to lap 40 (40 laps). Average lap time over 38 clean green-flag laps was 01:23.314, with lap times holding steady (not corrected for fuel load)."
+    ]
+  },
+  {
+    "id": "q27",
+    "type": "weather",
+    "answerable": true,
+    "question": "What were the weather conditions at the 2024 Singapore Grand Prix?",
+    "ground_truth": "No rain was recorded, and only dry-weather tires were used. Average track temperature was 36.4°C.",
+    "evidence": [
+      "The 2024 Singapore Grand Prix was won by NOR, with VER in P2 and PIA in P3. Weather: no rain was recorded, only dry-weather tires were used, average track temperature 36.4°C. The race had 0 safety car periods, 0 virtual safety car periods and 0 red flags."
+    ]
+  },
+  {
+    "id": "q28",
+    "type": "weather",
+    "answerable": true,
+    "question": "Did it rain during the 2023 Monaco Grand Prix?",
+    "ground_truth": "Rain was recorded in 26 of 176 weather readings, and intermediate or wet tires were used. Average track temperature was 39.3°C.",
+    "evidence": [
+      "The 2023 Monaco Grand Prix was won by VER, with ALO in P2 and OCO in P3. Weather: rain was recorded in 26 of 176 weather readings, intermediate or wet tires were used, average track temperature 39.3°C. The race had 0 safety car periods, 0 virtual safety car periods and 0 red flags."
+    ]
+  },
+  {
+    "id": "q29",
+    "type": "weather",
+    "answerable": true,
+    "question": "What were the weather conditions at the 2024 Bahrain Grand Prix?",
+    "ground_truth": "No rain was recorded, and only dry-weather tires were used. Average track temperature was 23.7°C.",
+    "evidence": [
+      "The 2024 Bahrain Grand Prix was won by VER, with PER in P2 and SAI in P3. Weather: no rain was recorded, only dry-weather tires were used, average track temperature 23.7°C. The race had 0 safety car periods, 0 virtual safety car periods and 0 red flags."
+    ]
+  },
+  {
+    "id": "q30",
+    "type": "weather",
+    "answerable": true,
+    "question": "Was the 2023 Austrian Grand Prix held in wet or dry conditions?",
+    "ground_truth": "Rain was recorded in 3 of 153 weather readings, and only dry-weather tires were used. Average track temperature was 32.1°C.",
+    "evidence": [
+      "The 2023 Austrian Grand Prix was won by VER, with LEC in P2 and PER in P3. Weather: rain was recorded in 3 of 153 weather readings, only dry-weather tires were used, average track temperature 32.1°C. The race had 1 safety car period, 1 virtual safety car period and 0 red flags."
+    ]
+  },
+  {
+    "id": "q31",
+    "type": "unanswerable",
+    "answerable": false,
+    "question": "What is the top speed of a 2024 F1 car?",
+    "ground_truth": "Should refuse. Speeds are not stored.",
+    "evidence": []
+  },
+  {
+    "id": "q32",
+    "type": "unanswerable",
+    "answerable": false,
+    "question": "Who will win the 2026 F1 World Championship?",
+    "ground_truth": "Should refuse. 2026 is outside the data.",
+    "evidence": []
+  },
+  {
+    "id": "q33",
+    "type": "unanswerable",
+    "answerable": false,
+    "question": "What is Lewis Hamilton's contract salary at Ferrari?",
+    "ground_truth": "Should refuse. Salaries are not stored.",
+    "evidence": []
+  },
+  {
+    "id": "q34",
+    "type": "unanswerable",
+    "answerable": false,
+    "question": "What was the fastest lap time ever recorded in F1 history?",
+    "ground_truth": "Should refuse. Only 2023 to 2025 races are stored.",
+    "evidence": []
+  },
+  {
+    "id": "q35",
+    "type": "unanswerable",
+    "answerable": false,
+    "question": "Who won the 2022 race at Monza?",
+    "ground_truth": "Should refuse. 2022 is outside the data.",
+    "evidence": []
+  },
+  {
+    "id": "q36",
+    "type": "unanswerable",
+    "answerable": false,
+    "question": "Who won the 2023 Chinese Grand Prix?",
+    "ground_truth": "Should refuse. That race was not held.",
+    "evidence": []
+  },
+  {
+    "id": "q37",
+    "type": "unanswerable",
+    "answerable": false,
+    "question": "Where did Bearman finish in the 2023 Qatar Grand Prix?",
+    "ground_truth": "Should refuse. Bearman did not race there.",
+    "evidence": []
+  },
+  {
+    "id": "q38",
+    "type": "unanswerable",
+    "answerable": false,
+    "question": "What was Leclerc's Q3 time in qualifying for the 2024 Monaco Grand Prix?",
+    "ground_truth": "Should refuse. Qualifying times are not stored.",
+    "evidence": []
+  },
+  {
+    "id": "q39",
+    "type": "unanswerable",
+    "answerable": false,
+    "question": "How many seconds was Verstappen stationary at his first pit stop in the 2024 Bahrain Grand Prix?",
+    "ground_truth": "Should refuse. Stop durations are not stored.",
+    "evidence": []
+  },
+  {
+    "id": "q40",
+    "type": "unanswerable",
+    "answerable": false,
+    "question": "What did Toto Wolff say after the 2024 British Grand Prix?",
+    "ground_truth": "Should refuse. Quotes are not stored.",
+    "evidence": []
+  }
+]

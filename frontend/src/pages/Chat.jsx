@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
+import { askPitwall } from "../api";
 
 const C = {
   bg: "#111318",
@@ -38,19 +39,6 @@ const COMPOUND_COLORS = {
 
 /* ─── Parsing helpers ─── */
 
-function parseTireCompounds(content) {
-  const order = [];
-  const re = /\b(SOFT|MEDIUM|HARD|INTERMEDIATE|WET)\b/g;
-  let m;
-  while ((m = re.exec(content)) !== null) {
-    const compound = m[1];
-    if (order.length === 0 || order[order.length - 1] !== compound) {
-      order.push(compound);
-    }
-  }
-  return order;
-}
-
 function parsePitStopsFromContent(content) {
   const stops = [];
   const lines = content.split("\n");
@@ -60,7 +48,7 @@ function parsePitStopsFromContent(content) {
     if (!lapMatch) continue;
 
     const changeMatch = line.match(/changing from (\w+) to (\w+)/i);
-    const freshMatch = line.match(/fresh set of (\w+)/i);
+    const sameMatch = line.match(/another set of (\w+)/i);
 
     let compoundBefore = null;
     let compoundAfter = null;
@@ -70,8 +58,8 @@ function parsePitStopsFromContent(content) {
       const after = changeMatch[2].toUpperCase();
       if (["SOFT", "MEDIUM", "HARD", "INTERMEDIATE", "WET"].includes(before)) compoundBefore = before;
       if (["SOFT", "MEDIUM", "HARD", "INTERMEDIATE", "WET"].includes(after)) compoundAfter = after;
-    } else if (freshMatch) {
-      const c = freshMatch[1].toUpperCase();
+    } else if (sameMatch) {
+      const c = sameMatch[1].toUpperCase();
       if (["SOFT", "MEDIUM", "HARD", "INTERMEDIATE", "WET"].includes(c)) compoundAfter = c;
     } else {
       const compounds = line.match(/\b(SOFT|MEDIUM|HARD|INTERMEDIATE|WET)\b/g);
@@ -95,56 +83,45 @@ function parsePitStopsFromContent(content) {
 }
 
 function parsePodium(content) {
-  const result = { p1: null, p2: null, p3: null, wet: false, dry: true };
-  const podiumMatch = content.match(
-    /won by ([A-Z]{2,3}), with ([A-Z]{2,3}) in P2 and ([A-Z]{2,3}) in P3/
-  );
-  if (podiumMatch) {
-    const [_, p1, p2, p3] = podiumMatch;
-    result.p1 = p1;
-    result.p2 = p2;
-    result.p3 = p3;
-  }
-  if (/\b(WET|RAIN|RAINY|DAMP)\b/i.test(content)) {
-    result.wet = true;
-    result.dry = false;
-  }
-  return result;
+  const m = content.match(/won by ([A-Z]{3}), with ([A-Z]{3}) in P2 and ([A-Z]{3}) in P3/);
+  return {
+    p1: m?.[1] ?? null, p2: m?.[2] ?? null, p3: m?.[3] ?? null,
+    // The summary always mentions rain and dry tires, so match the exact phrase.
+    wet: content.includes("intermediate or wet tires were used"),
+  };
 }
 
 function countPitStops(content) {
-  const m = content.match(/(\d+)\s*stop/i);
+  const m = content.match(/Total pit stops: (\d+)/);
   return m ? parseInt(m[1]) : null;
 }
 
+/** The race these chunks are about, or null if they cover several. */
+function singleRace(chunks) {
+  const races = new Set(chunks.map((c) => `${c.season} ${c.race}`));
+  return races.size === 1 ? [...races][0] : null;
+}
+
+const finishingPosition = (chunk) => {
+  const m = chunk.content.match(/(?:in|classified) P(\d+)/);
+  return m ? parseInt(m[1]) : 99;
+};
+
+const MAX_STRATEGY_DRIVERS = 5;
+const MAX_VISIBLE_SOURCES = 12;
+
 /* ─── Tire Strategy Timeline ─── */
 
-function TireStrategyTimeline({ sources, lastQuestionType, driversMentioned }) {
-  let raceChunks = sources.filter((c) => c.chunk_type === "race");
+function TireStrategyTimeline({ sources, driversMentioned }) {
+  const mentioned = new Set(driversMentioned ?? []);
+  const raceChunks = sources.filter((c) =>
+    c.chunk_type === "race" && c.driver && (mentioned.size === 0 || mentioned.has(c.driver)));
+  // One bar per driver only makes sense when every chunk is from the same race.
+  if (raceChunks.length === 0 || !singleRace(raceChunks)) return null;
 
-  if (lastQuestionType === "comparison" && driversMentioned?.length) {
-    const mentioned = new Set(driversMentioned.map((d) => d.toUpperCase()));
-    raceChunks = raceChunks.filter((c) => c.driver && mentioned.has(c.driver.toUpperCase()));
-  } else if (lastQuestionType === "strategy" || lastQuestionType === "race_result") {
-    const raceCounts = {};
-    for (const c of raceChunks) {
-      if (c.race) raceCounts[c.race] = (raceCounts[c.race] || 0) + 1;
-    }
-    const entries = Object.entries(raceCounts);
-    if (entries.length > 0) {
-      const dominantRace = entries.sort((a, b) => b[1] - a[1])[0][0];
-      raceChunks = raceChunks.filter((c) => c.race === dominantRace);
-    }
-  }
-
-  const byDriver = {};
-  for (const c of raceChunks) {
-    if (!c.driver) continue;
-    if (!byDriver[c.driver]) byDriver[c.driver] = [];
-    byDriver[c.driver].push(c);
-  }
-  const drivers = Object.keys(byDriver);
-  if (drivers.length === 0) return null;
+  const shown = [...raceChunks]
+    .sort((a, b) => finishingPosition(a) - finishingPosition(b))
+    .slice(0, mentioned.size || MAX_STRATEGY_DRIVERS);
 
   return (
     <div className="source-card" style={{
@@ -156,10 +133,9 @@ function TireStrategyTimeline({ sources, lastQuestionType, driversMentioned }) {
         fontFamily: "JetBrains Mono, monospace", fontSize: "0.65rem",
         color: C.accent, letterSpacing: "0.1em", marginBottom: "0.75rem",
       }}>
-        TIRE STRATEGY
+        TIRE STRATEGY{mentioned.size === 0 && raceChunks.length > shown.length ? ` · TOP ${shown.length}` : ""}
       </div>
-      {drivers.map((driver) => {
-        const content = byDriver[driver].map((c) => c.content).join(" ");
+      {shown.map(({ driver, content }) => {
         const strategyMatch = content.match(/Tire strategy: ([^.]+)/);
         const compounds = strategyMatch
           ? strategyMatch[1].split(/\s*→\s*/)
@@ -208,8 +184,9 @@ function TireStrategyTimeline({ sources, lastQuestionType, driversMentioned }) {
 /* ─── Podium Card ─── */
 
 function PodiumCard({ sources }) {
-  const summary = sources.find((c) => c.chunk_type === "race_summary");
-  if (!summary) return null;
+  const summaries = sources.filter((c) => c.chunk_type === "race_summary");
+  if (summaries.length !== 1) return null;
+  const [summary] = summaries;
   const podium = parsePodium(summary.content);
   if (!podium.p1 && !podium.p2 && !podium.p3) return null;
 
@@ -365,7 +342,7 @@ function PitStopTimeline({ sources }) {
                         </span>
                       ) : ps.compoundAfter ? (
                         <span style={{ fontFamily: "JetBrains Mono, monospace", fontSize: "0.7rem", color: COMPOUND_COLORS[ps.compoundAfter] || C.text, fontWeight: 600 }}>
-                          {ps.compoundAfter} (fresh)
+                          ANOTHER {ps.compoundAfter}
                         </span>
                       ) : (
                         <span style={{ fontSize: "0.7rem", color: C.muted }}>Pit stop</span>
@@ -394,7 +371,7 @@ function ChunkCard({ chunk, index }) {
       borderRadius: "8px",
       padding: "0.75rem",
       background: "rgba(0,212,255,0.03)",
-      animation: `slideInRight 0.3s ease-out ${(index ?? 0) * 0.08}s forwards`,
+      animation: `slideInRight 0.3s ease-out ${Math.min(index ?? 0, 10) * 0.08}s forwards`,
       opacity: 0,
     }}>
       <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", marginBottom: "0.5rem", flexWrap: "wrap" }}>
@@ -464,7 +441,9 @@ function ThinkingDots() {
 
 /* ─── Sources Panel ─── */
 
-function SourcesPanel({ sources, loading, lastQuestionType, driversMentioned }) {
+function SourcesPanel({ sources, loading, hasAnswer, lastQuestionType, driversMentioned }) {
+  const [showAll, setShowAll] = useState(false);
+  const visible = showAll ? sources : sources.slice(0, MAX_VISIBLE_SOURCES);
   const smartComponent = useMemo(() => {
     if (!sources || sources.length === 0) return null;
 
@@ -479,19 +458,33 @@ function SourcesPanel({ sources, loading, lastQuestionType, driversMentioned }) 
 
   return (
     <>
-      <TireStrategyTimeline sources={sources} lastQuestionType={lastQuestionType} driversMentioned={driversMentioned} />
+      <TireStrategyTimeline sources={sources} driversMentioned={driversMentioned} />
       {smartComponent}
       {sources.length === 0 && !loading && (
         <p style={{
           color: C.muted, fontSize: "0.85rem", textAlign: "center",
           padding: "3rem 1rem", lineHeight: 1.6,
         }}>
-          Retrieved sources will appear here after your first question
+          {hasAnswer
+            ? "No sources: Pitwall did not answer this question"
+            : "Retrieved sources will appear here after your first question"}
         </p>
       )}
-      {sources.map((chunk, i) => (
+      {visible.map((chunk, i) => (
         <ChunkCard key={i} chunk={chunk} index={i} />
       ))}
+      {sources.length > visible.length && (
+        <button
+          onClick={() => setShowAll(true)}
+          style={{
+            background: "none", border: `1px solid ${C.border}`, borderRadius: "6px",
+            cursor: "pointer", fontFamily: "JetBrains Mono, monospace",
+            fontSize: "0.65rem", color: C.accent, padding: "0.6rem", letterSpacing: "0.05em",
+          }}
+        >
+          SHOW ALL {sources.length} SOURCES
+        </button>
+      )}
       {loading && (
         <p style={{
           color: C.muted, fontSize: "0.75rem", textAlign: "center",
@@ -504,7 +497,7 @@ function SourcesPanel({ sources, loading, lastQuestionType, driversMentioned }) 
   );
 }
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+const MAX_QUESTION_CHARS = 300; // the API's limit
 
 export default function Chat() {
   const navigate = useNavigate();
@@ -535,24 +528,16 @@ export default function Chat() {
     setLoading(true);
 
     try {
-      const res = await fetch(`${API_URL}/query`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question: q }),
-      });
-      if (!res.ok) throw new Error(`Server returned ${res.status}`);
-      const data = await res.json();
-
-      const rawAnswer = data.answer || "";
-      let displayAnswer = rawAnswer.startsWith("[Low confidence")
-        ? rawAnswer.replace(/^\[Low confidence[^\]]*\]\s*/i, "")
-        : rawAnswer;
-      displayAnswer = displayAnswer.replace(/\[\d+\]/g, "").trim();
+      const data = await askPitwall(q);
+      const displayAnswer = data.answer
+        .replace(/^\[Not verified[^\]]*\]\s*/, "")
+        .replace(/\s*\[\d+\]/g, "")
+        .trim();
 
       const assistantMsg = {
         role: "assistant",
         answer: displayAnswer,
-        rawAnswer,
+        status: data.status,
         latency_ms: data.latency_ms ?? 0,
         retrieval_attempts: data.retrieval_attempts ?? 0,
         question_type: data.question_type ?? "general",
@@ -560,15 +545,15 @@ export default function Chat() {
       setMessages((prev) => [...prev, assistantMsg]);
       setLastQuestionType(data.question_type ?? "general");
       setDriversMentioned(data.drivers_mentioned ?? []);
-      if (data.sources) setSources(data.sources);
+      setSources(data.sources ?? []);
     } catch (e) {
-      setError("Could not reach Pitwall API — is the server running?");
+      setError(e.message);
+      setSources([]);
       setMessages((prev) => [
         ...prev,
         {
           role: "assistant",
           answer: "",
-          rawAnswer: "",
           latency_ms: 0,
           retrieval_attempts: 0,
           question_type: "error",
@@ -586,13 +571,11 @@ export default function Chat() {
     }
   };
 
-  const needsWarning = (msg) =>
-    msg.role === "assistant" && !msg.error &&
-    (msg.rawAnswer ? msg.rawAnswer.includes("[Low confidence") : false);
-
   return (
     <div className="fade-in" style={{
       background: C.bg, color: C.text, minHeight: "100dvh",
+      // Once chatting, each panel scrolls on its own instead of the whole page.
+      ...(hasStarted && { height: "100dvh", overflow: "hidden" }),
       display: "flex", flexDirection: "column",
       fontFamily: "Inter, sans-serif",
     }}>
@@ -654,6 +637,7 @@ export default function Chat() {
             <input
               ref={inputRef}
               type="text"
+              maxLength={MAX_QUESTION_CHARS}
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={handleKeyDown}
@@ -713,7 +697,7 @@ export default function Chat() {
         </div>
       ) : (
         /* ─── Split layout ─── */
-        <div style={{ flex: 1, display: "flex", overflow: "hidden" }}>
+        <div style={{ flex: 1, display: "flex", overflow: "hidden", minHeight: 0 }}>
 
           {/* ─── LEFT: Chat panel (60%) ─── */}
           <div style={{
@@ -740,7 +724,7 @@ export default function Chat() {
 
                 if (msg.error) return null;
 
-                const showWarning = needsWarning(msg);
+                const showWarning = msg.status === "unverified";
 
                 return (
                   <div key={i} className="slide-in-left" style={{ marginBottom: "1.25rem" }}>
@@ -752,7 +736,7 @@ export default function Chat() {
                         border: `1px solid ${C.warnBorder}`, borderRadius: "4px",
                         padding: "0.2rem 0.5rem", marginBottom: "0.35rem",
                       }}>
-                        ⚠ Low confidence
+                        ⚠ Not fact-checked
                       </div>
                     )}
                     <div style={{
@@ -770,7 +754,7 @@ export default function Chat() {
                     }}>
                       <span>{msg.question_type}</span>
                       <span>{msg.retrieval_attempts} attempt{msg.retrieval_attempts !== 1 ? "s" : ""}</span>
-                      <span>{msg.latency_ms}ms</span>
+                      <span>{(msg.latency_ms / 1000).toFixed(1)}s</span>
                     </div>
                   </div>
                 );
@@ -796,7 +780,7 @@ export default function Chat() {
                     fontFamily: "Inter, sans-serif",
                   }}>
                     <span style={{ display: "inline-flex", alignItems: "center", gap: "0.4rem" }}>
-                      Retrieving F1 data
+                      Reading race data, usually 10 to 20 seconds
                       <span style={{ fontFamily: "JetBrains Mono, monospace", fontSize: "1rem", letterSpacing: "0.15em" }}>
                         <ThinkingDots />
                       </span>
@@ -813,6 +797,7 @@ export default function Chat() {
               <div style={{ display: "flex", gap: "0.5rem" }}>
                 <input
                   type="text"
+                  maxLength={MAX_QUESTION_CHARS}
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   onKeyDown={handleKeyDown}
@@ -859,7 +844,7 @@ export default function Chat() {
               flex: 1, overflowY: "auto", padding: "1rem 1.25rem",
               display: "flex", flexDirection: "column", gap: "0.75rem",
             }}>
-              <SourcesPanel sources={sources} loading={loading} lastQuestionType={lastQuestionType} driversMentioned={driversMentioned} />
+              <SourcesPanel key={messages.length} sources={sources} loading={loading} hasAnswer={messages.length > 1} lastQuestionType={lastQuestionType} driversMentioned={driversMentioned} />
             </div>
           </div>
         </div>

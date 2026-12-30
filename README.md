@@ -1,174 +1,118 @@
-# Pitwall — Agentic RAG for Formula 1
+# Pitwall
 
-![Python](https://img.shields.io/badge/Python-3.11-3776AB?style=flat-square&logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-005571?style=flat-square&logo=fastapi&logoColor=white)
-![LangGraph](https://img.shields.io/badge/LangGraph-Agent-000000?style=flat-square&logo=langchain&logoColor=white)
-![pgvector](https://img.shields.io/badge/pgvector-Neon-4169E1?style=flat-square&logo=postgresql&logoColor=white)
-![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)
-![Render](https://img.shields.io/badge/Deployed-Render-46E3B7?style=flat-square&logo=render&logoColor=white)
-![Vercel](https://img.shields.io/badge/Deployed-Vercel-000000?style=flat-square&logo=vercel&logoColor=white)
+Ask questions about Formula 1 races from 2023 to 2025. Pitwall is an agentic RAG system: it looks up the race data your question needs, answers from that data, checks its own answer, and refuses when the data does not support one.
 
-**Live demo**: [pit-wall-lemon.vercel.app](https://pit-wall-lemon.vercel.app)
+**Live:** [pit-wall-lemon.vercel.app](https://pit-wall-lemon.vercel.app)
 
-Pitwall is an agentic RAG system that answers questions about Formula 1 races, strategy, and telemetry — grounded in real race data, not model memory.
+This project had false claims in its first version. [POSTMORTEM.md](POSTMORTEM.md) lists each one, what was really true, and how it was fixed.
 
-Instead of a fixed retrieve-then-generate pipeline, Pitwall uses a LangGraph agent that classifies your question, decides what to retrieve, evaluates whether what it retrieved is sufficient, retrieves again if not, generates a grounded answer, and self-checks for hallucinations before responding.
+## How a question is answered
 
-> Built as a full-stack, production-grade project covering data engineering, agentic AI, vector search, evaluation, and frontend — end to end.
+```mermaid
+flowchart TD
+    Q[Question] --> A[analyze_question]
+    A -->|outside the data| R[refuse]
+    A --> B[retrieve]
+    B --> C[evaluate_sufficiency]
+    C -->|not enough, first try| B
+    C -->|not enough after 2 tries| R
+    C -->|enough| D[generate]
+    D -->|answer not in context, first try| B
+    D -->|answer not in context after 2 tries| R
+    D --> E[self_check]
+    E -->|unsupported claim| R
+    E --> F[Answer with sources]
+```
 
----
+The LangGraph agent has six nodes:
 
-## Live URLs
+1. **analyze_question** finds the race, season, drivers and topic with plain rules. "Silverstone" becomes the British Grand Prix. A 2021 question is refused here, before any LLM call.
+2. **retrieve** starts with exact SQL lookups for the named race, season or driver. If those are not enough, the second attempt is a vector search.
+3. **evaluate_sufficiency** checks that data was found for every driver named.
+4. **generate** answers from the retrieved chunks only, or reports that the answer is not in them.
+5. **self_check** asks the LLM whether every claim is supported. Unsupported answers are blocked. If the check itself is unreadable, the answer is shown as not verified.
+6. **refuse** explains why there is no answer.
 
-| Service | URL |
-|---|---|
-| Frontend | [pit-wall-lemon.vercel.app](https://pit-wall-lemon.vercel.app) |
-| API | [pitwall-lj01.onrender.com](https://pitwall-lj01.onrender.com) |
-| API Health | [pitwall-lj01.onrender.com/health](https://pitwall-lj01.onrender.com/health) |
+The self-check is an LLM and can be wrong. It lowers the risk of a made-up answer. It does not remove it.
 
-> Note: The Render free tier suspends the service after inactivity. The first request after a cold start may take 60-90 seconds while the service wakes up and loads the embedding model. Subsequent requests are 15-25 seconds.
-
----
-
-## What It Does
-
-Ask Pitwall anything about F1 strategy, lap times, pit stops, race results, or weather — and it returns a grounded answer with the exact source chunks it used, rendered as visual data panels:
-
-- **Race result questions** → podium card (P1/P2/P3 with weather badge)
-- **Strategy comparison questions** → tire strategy timeline (compound bars per driver)
-- **General questions** → structured source cards with chunk type badges
-
-Every answer is grounded in real FastF1 timing data. The system explicitly refuses to answer when the retrieved context doesn't contain enough information — it never hallucinates a plausible-sounding F1 fact.
-
----
-
-## Architecture
-
-User question
-│
-▼
-[analyze_question] — classify type, extract season + drivers
-│
-▼
-[retrieve] — targeted retrieval based on question type:
-race_result → direct SQL race_summary lookup + semantic backup
-comparison → per-driver retrieval for each named driver
-strategy → pit-stop / stint / race chunks
-general → standard semantic search
-│
-▼
-[evaluate_sufficiency] — are both drivers present? is a result chunk present?
-│
-├── No, attempts < 2 → retrieve again
-│
-▼
-[generate] — grounded generation (answer only from retrieved context)
-│
-▼
-[self_check] — flag answers containing unsupported claims
-│
-▼
-Return: answer + sources + question_type + retrieval_attempts + latency_ms
-
-
----
-
-## Tech Stack
-
-| Layer | Technology |
-|---|---|
-| Data source | [FastF1](https://github.com/theOehrly/Fast-F1) — official F1 timing data |
-| Embeddings | fastembed (`BAAI/bge-small-en-v1.5`) — 384-dim, ONNX-based, ~66MB |
-| Vector store | pgvector on Neon Postgres |
-| Agent framework | LangGraph |
-| LLM | Groq (`llama-3.3-70b-versatile`) |
-| Evaluation | Custom RAGAS-style scorer (Gemini Flash) |
-| Service layer | FastAPI + uvicorn |
-| Frontend | React + Vite |
-| API deployment | Render (free tier) |
-| Frontend deployment | Vercel |
-
----
-
-## Knowledge Base
+## Data
 
 | Season | Races | Chunks |
 |---|---|---|
-| 2023 | 22 | 27,436 |
-| 2024 | 24 | 29,334 |
-| 2025 | 24 | 29,160 |
-| **Total** | **70** | **85,930** |
+| 2023 | 22 | 26,473 |
+| 2024 | 24 | 28,864 |
+| 2025 | 24 | 28,833 |
+| **Total** | **70** | **84,170** |
 
-Five chunk tiers per race: lap-level, stint-level, pit-stop-level, race-level, race-summary. Each tier converts FastF1's structured data into natural-language text via a fixed template before embedding — necessary because embedding models are trained on prose, not tabular data.
+Source: [`reports/data_audit_after.json`](reports/data_audit_after.json)
 
-Ingestion is idempotent — re-running for any season clears and rebuilds only that season's data.
+Race data comes from [FastF1](https://github.com/theOehrly/Fast-F1) and is turned into sentences at five levels: lap, stint, pit stop, race result per driver, and race summary.
 
----
+- Races come from the official schedule, by round number.
+- Each race is checked, then replaced in a single transaction. A failed race keeps its old rows, and running ingestion again adds nothing.
+- The database itself rejects duplicate chunks.
 
-## Evaluation Results
+## Evaluation
 
-Evaluated on a 30-question test set spanning factual lookups, race winners, driver strategy comparisons, tire/pit-stop questions, weather inference, and out-of-scope questions.
+`eval/run_eval.py` asks the agent and a plain RAG baseline the same 40 questions: 30 with an answer and 10 that should be refused. Correct answers are read from the database, not written by hand. An LLM judge (Gemini, a different model from the one that answers) grades each reply. It is not RAGAS.
 
-| Metric | Naive RAG | Agentic RAG | Change |
-|---|---|---|---|
-| Faithfulness | 0.741 | 0.815 | ↑ 0.074 |
-| Answer relevancy | 0.880 | 0.907 | ↑ 0.027 |
-| Context precision | 0.731 | 0.812 | ↑ 0.081 |
+**No scores are published yet.** The runner saves them only when both systems have finished all 40 questions with no errors.
 
-Every metric improved with the agentic layer. The largest gains are in faithfulness (+7.4%) and context precision (+8.1%), directly reflecting the targeted retrieval improvements — per-driver comparison retrieval and direct SQL race_summary lookup for "who won" questions.
+What it does not show: correct answers come from the same table the agent reads, so this measures retrieval and answering, not whether FastF1's data is right.
 
----
+## Tech stack
 
-## Engineering Notes
+| Part | Used |
+|---|---|
+| Agent | LangGraph |
+| LLM | `nvidia/nemotron-3-ultra-550b-a55b:free` through OpenRouter |
+| Embeddings | `BAAI/bge-small-en-v1.5` with fastembed (ONNX), 384 dimensions |
+| Database | PostgreSQL with pgvector, on Neon |
+| API | FastAPI on Render |
+| Frontend | React and Vite on Vercel |
 
-**Why fastembed instead of sentence-transformers**: The original implementation used `sentence-transformers` with PyTorch, which requires ~400MB RAM just to load the model. Render's free tier provides 512MB total — not enough. Switched to `fastembed` which uses ONNX runtime and loads the same `bge-small-en-v1.5` model at ~66MB, fitting comfortably within the free tier limit.
+**Memory:** loading the embedding model and embedding one question takes 206 MB of RAM with fastembed, against 502 MB for the same model in PyTorch. The whole API uses 258 MB. Measured on Windows, so Linux will differ. Source: [`reports/memory_v1.json`](reports/memory_v1.json)
 
-**Why direct SQL for race_summary retrieval**: Semantic similarity search consistently failed to rank race_summary chunks highly for "who won" questions — "winner" and "podium" embed closer to per-driver race chunks than to the summary chunk that actually answers the question. Fixed by bypassing embedding search for race_result questions and using a direct SQL lookup by race name — a practical reminder that embeddings are not always the right retrieval tool.
+## API
 
-**Why idempotent ingestion matters**: An early full-season run produced duplicate data after re-processing races already ingested during testing. Fixed by making ingestion idempotent — each season's chunks are cleared before rebuilding. Combined with retry-with-backoff for transient Neon connection drops under sustained scripted load.
+| Endpoint | Purpose |
+|---|---|
+| `POST /query` | Ask a question of up to 300 characters |
+| `GET /stats` | Races and chunks, counted from the database |
+| `GET /health` | 503 unless the database and embedding model are ready |
+| `GET /live` | Whether the process is up |
 
-**RAGAS 0.3.9 + Groq incompatibility**: RAGAS 0.3.9 hardcodes `n=2` in its internal LLM calls; Groq only supports `n=1`. Worked around by replacing RAGAS's internal scorer with a custom single-call evaluator using Gemini Flash (1M free tokens/day vs Groq's 100k).
+The demo runs on a free LLM quota, so it is limited to 5 questions a minute and 10 a day per visitor, and 20 a day in total. Questions refused before any LLM call do not count towards the daily limits. The server sleeps when idle and can take about a minute to wake.
 
----
+## Run it yourself
 
-## Setup
+You need Python 3.12, Node 22, and a PostgreSQL database with pgvector. Copy `.env.example` to `.env` and fill it in.
 
 ```bash
-git clone https://github.com/Mohammad-Adnan-Shakil/PitWall.git
-cd PitWall
-
 python -m venv venv
-venv\Scripts\activate        # Windows
-# source venv/bin/activate   # macOS/Linux
+venv\Scripts\activate             # macOS/Linux: source venv/bin/activate
+pip install -r requirements-dev.txt
 
-python -m pip install -r requirements.txt
+python scripts/apply_schema.py    # create the table and indexes
+python ingest_season.py           # check all 70 races, store nothing
+python ingest_season.py --write   # embed and store them
+python scripts/audit_data.py --label mine
+
+uvicorn main:app --port 8000
 ```
 
-Create a `.env` file in the project root (see `.env.example`):
-
-```env
-PITWALL_DB_URL=your_neon_postgres_connection_string
-GROQ_API_KEY=your_groq_api_key
-GOOGLE_API_KEY=your_google_ai_studio_key
-```
-
-Run the API:
-```bash
-uvicorn main:app --reload --port 8000
-```
-
-Run the frontend:
 ```bash
 cd frontend
 npm install
 npm run dev
 ```
 
----
+Tests: `pytest`. The four that need Postgres are skipped unless `TEST_DATABASE_URL` points to an empty database. To run the tests before every push, turn on the hook once:
+
+```bash
+git config core.hooksPath .githooks
+```
 
 ## Author
 
-**Mohammad Adnan Shakil**
-CSE Student, Presidency University, Bengaluru
-
-[GitHub](https://github.com/Mohammad-Adnan-Shakil) · [LinkedIn](https://linkedin.com/in/mohammadadnanshakil)
+Mohammad Adnan Shakil, [GitHub](https://github.com/Mohammad-Adnan-Shakil), [LinkedIn](https://linkedin.com/in/mohammadadnanshakil)

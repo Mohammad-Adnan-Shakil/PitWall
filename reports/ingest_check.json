@@ -1,0 +1,1001 @@
+{
+  "generated_at": "2026-12-29T15:40:08+00:00",
+  "script": "ingest_season.py",
+  "mode": "check",
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "fastf1_version": "3.8.3",
+  "races_planned": 70,
+  "races_ok": 70,
+  "races_failed": 0,
+  "chunks": 84170,
+  "chunks_by_type": {
+    "lap": 76701,
+    "pit_stop": 2395,
+    "race": 1398,
+    "race_summary": 70,
+    "stint": 3606
+  },
+  "failed": [],
+  "races": [
+    {
+      "season": 2023,
+      "round": 1,
+      "race": "Bahrain Grand Prix",
+      "chunks": 1195,
+      "by_type": {
+        "lap": 1055,
+        "pit_stop": 50,
+        "race": 20,
+        "race_summary": 1,
+        "stint": 69
+      },
+      "summary": "The 2023 Bahrain Grand Prix was won by VER, with PER in P2 and ALO in P3. Weather: no rain was recorded, only dry-weather tires were used, average track temperature 31.0°C. The race had 0 safety car periods, 1 virtual safety car period and 0 red flags."
+    },
+    {
+      "season": 2023,
+      "round": 2,
+      "race": "Saudi Arabian Grand Prix",
+      "chunks": 1012,
+      "by_type": {
+        "lap": 924,
+        "pit_stop": 24,
+        "race": 20,
+        "race_summary": 1,
+        "stint": 43
+      },
+      "summary": "The 2023 Saudi Arabian Grand Prix was won by PER, with VER in P2 and ALO in P3. Weather: no rain was recorded, only dry-weather tires were used, average track temperature 31.8°C. The race had 1 safety car period, 0 virtual safety car periods and 0 red flags."
+    },
+    {
+      "season": 2023,
+      "round": 3,
+      "race": "Australian Grand Prix",
+      "chunks": 993,
+      "by_type": {
+        "lap": 901,
+        "pit_stop": 16,
+        "race": 20,
+        "race_summary": 1,
+        "stint": 55
+      },
+      "summary": "The 2023 Australian Grand Prix was won by VER, with HAM in P2 and ALO in P3. Weather: no rain was recorded, only dry-weather tires were used, average track temperature 30.1°C. The race had 3 safety car periods, 1 virtual safety car period and 3 red flags."
+    },
+    {
+      "season": 2023,
+      "round": 4,
+      "race": "Azerbaijan Grand Prix",
+      "chunks": 1015,
+      "by_type": {
+        "lap": 930,
+        "pit_stop": 23,
+        "race": 20,
+        "race_summary": 1,
+        "stint": 41
+      },
+      "summary": "The 2023 Azerbaijan Grand Prix was won by PER, with VER in P2 and LEC in P3. Weather: no rain was recorded, only dry-weather tires were used, average track temperature 41.2°C. The race had 1 safety car period, 0 virtual safety car periods and 0 red flags."
+    },
+    {
+      "season": 2023,
+      "round": 5,
+      "race": "Miami Grand Prix",
+      "chunks": 1219,
+      "by_type": {
+        "lap": 1138,
+        "pit_stop": 20,
+        "race": 20,
+        "race_summary": 1,
+        "stint": 40
+      },
+      "summary": "The 2023 Miami Grand Prix was won by VER, with PER in P2 and ALO in P3. Weather: no rain was recorded, only dry-weather tires were used, average track temperature 36.7°C. The race had 0 safety car periods, 0 virtual safety car periods and 0 red flags."
+    },
+    {
+      "season": 2023,
+      "round": 6,
+      "race": "Monaco Grand Prix",
+      "chunks": 1623,
+      "by_type": {
+        "lap": 1512,
+        "pit_stop": 37,
+        "race": 20,
+        "race_summary": 1,
+        "stint": 53
+      },
+      "summary": "The 2023 Monaco Grand Prix was won by VER, with ALO in P2 and OCO in P3. Weather: rain was recorded in 15% of weather readings, intermediate or wet tires were used, average track temperature 39.3°C. The race had 0 safety car periods, 0 virtual safety car periods and 0 red flags."
+    },
+    {
+      "season": 2023,
+      "round": 7,
+      "race": "Spanish Grand Prix",
+      "chunks": 1438,
+      "by_type": {
+        "lap": 1312,
+        "pit_stop": 43,
+        "race": 20,
+        "race_summary": 1,
+        "stint": 62
+      },
+      "summary": "The 2023 Spanish Grand Prix was won by VER, with HAM in P2 and RUS in P3. Weather: no rain was recorded, only dry-weather tires were used, average track temperature 33.8°C. The race had 0 safety car periods, 0 virtual safety car periods and 0 red flags."
+    },
+    {
+      "season": 2023,
+      "round": 8,
+      "race": "Canadian Grand Prix",
+      "chunks": 1420,
+      "by_type": {
+        "lap": 1314,
+        "pit_stop": 33,
+        "race": 20,
+        "race_summary": 1,
+        "stint": 52
+      },
+      "summary": "The 2023 Canadian Grand Prix was won by VER, with ALO in P2 and HAM in P3. Weather: no rain was recorded, only dry-weather tires were used, average track temperature 30.6°C. The race had 1 safety car period, 1 virtual safety car period and 0 red flags."
+    },
+    {
+      "season": 2023,
+      "round": 9,
+      "race": "Austrian Grand Prix",
+      "chunks": 1515,
+      "by_type": {
+        "lap": 1352,
+        "pit_stop": 63,
+        "race": 20,
+        "race_summary": 1,
+        "stint": 79
+      },
+      "summary": "The 2023 Austrian Grand Prix was won by VER, with LEC in P2 and PER in P3. Weather: rain was recorded in 2% of weather readings, only dry-weather tires were used, average track temperature 32.1°C. The race had 1 safety car period, 1 virtual safety car period and 0 red flags."
+    },
+    {
+      "season": 2023,
+      "round": 10,
+      "race": "British Grand Prix",
+      "chunks": 1055,
+      "by_type": {
+        "lap": 966,
+        "pit_stop": 24,
+        "race": 20,
+        "race_summary": 1,
+        "stint": 44
+      },
+      "summary": "The 2023 British Grand Prix was won by VER, with NOR in P2 and HAM in P3. Weather: no rain was recorded, only dry-weather tires were used, average track temperature 30.9°C. The race had 1 safety car period, 1 virtual safety car period and 0 red flags."
+    },
+    {
+      "season": 2023,
+      "round": 11,
+      "race": "Hungarian Grand Prix",
+      "chunks": 1364,
+      "by_type": {
+        "lap": 1252,
+        "pit_stop": 36,
+        "race": 20,
+        "race_summary": 1,
+        "stint": 55
+      },
+      "summary": "The 2023 Hungarian Grand Prix was won by VER, with NOR in P2 and PER in P3. Weather: no rain was recorded, only dry-weather tires were used, average track temperature 48.6°C. The race had 0 safety car periods, 0 virtual safety car periods and 0 red flags."
+    },
+    {
+      "season": 2023,
+      "round": 12,
+      "race": "Belgian Grand Prix",
+      "chunks": 929,
+      "by_type": {
+        "lap": 815,
+        "pit_stop": 37,
+        "race": 20,
+        "race_summary": 1,
+        "stint": 56
+      },
+      "summary": "The 2023 Belgian Grand Prix was won by VER, with PER in P2 and LEC in P3. Weather: rain was recorded in 7% of weather readings, only dry-weather tires were used, average track temperature 28.2°C. The race had 0 safety car periods, 0 virtual safety car periods and 0 red flags."
+    },
+    {
+      "season": 2023,
+      "round": 13,
+      "race": "Dutch Grand Prix",
+      "chunks": 1505,
+      "by_type": {
+        "lap": 1310,
+        "pit_stop": 73,
+        "race": 20,
+        "race_summary": 1,
+        "stint": 101
+      },
+      "summary": "The 2023 Dutch Grand Prix was won by VER, with ALO in P2 and GAS in P3. Weather: rain was recorded in 23% of weather readings, intermediate or wet tires were used, average track temperature 24.9°C. The race had 2 safety car periods, 1 virtual safety car period and 1 red flag."
+    },
+    {
+      "season": 2023,
+      "round": 14,
+      "race": "Italian Grand Prix",
+      "chunks": 1038,
+      "by_type": {
+        "lap": 948,
+        "pit_stop": 25,
+        "race": 20,
+        "race_summary": 1,
+        "stint": 44
+      },
+      "summary": "The 2023 Italian Grand Prix was won by VER, with PER in P2 and SAI in P3. Weather: no rain was recorded, only dry-weather tires were used, average track temperature 42.9°C. The race had 0 safety car periods, 0 virtual safety car periods and 0 red flags."
+    },
+    {
+      "season": 2023,
+      "round": 15,
+      "race": "Singapore Grand Prix",
+      "chunks": 1151,
+      "by_type": {
+        "lap": 1062,
+        "pit_stop": 25,
+        "race": 20,
+        "race_summary": 1,
+        "stint": 43
+      },
+      "summary": "The 2023 Singapore Grand Prix was won by SAI, with NOR in P2 and HAM in P3. Weather: no rain was recorded, only dry-weather tires were used, average track temperature 36.4°C. The race had 1 safety car period, 1 virtual safety car period and 0 red flags."
+    },
+    {
+      "season": 2023,
+      "round": 16,
+      "race": "Japanese Grand Prix",
+      "chunks": 937,
+      "by_type": {
+        "lap": 819,
+        "pit_stop": 43,
+        "race": 20,
+        "race_summary": 1,
+        "stint": 54
+      },
+      "summary": "The 2023 Japanese Grand Prix was won by VER, with NOR in P2 and PIA in P3. Weather: no rain was recorded, only dry-weather tires were used, average track temperature 42.1°C. The race had 1 safety car period, 1 virtual safety car period and 0 red flags."
+    },
+    {
+      "season": 2023,
+      "round": 17,
+      "race": "Qatar Grand Prix",
+      "chunks": 1146,
+      "by_type": {
+        "lap": 1000,
+        "pit_stop": 54,
+        "race": 20,
+        "race_summary": 1,
+        "stint": 71
+      },
+      "summary": "The 2023 Qatar Grand Prix was won by VER, with PIA in P2 and NOR in P3. Weather: no rain was recorded, only dry-weather tires were used, average track temperature 36.9°C. The race had 1 safety car period, 0 virtual safety car periods and 0 red flags."
+    },
+    {
+      "season": 2023,
+      "round": 18,
+      "race": "United States Grand Prix",
+      "chunks": 1127,
+      "by_type": {
+        "lap": 1014,
+        "pit_stop": 36,
+        "race": 20,
+        "race_summary": 1,
+        "stint": 56
+      },
+      "summary": "The 2023 United States Grand Prix was won by VER, with NOR in P2 and SAI in P3. Weather: no rain was recorded, only dry-weather tires were used, average track temperature 40.6°C. The race had 0 safety car periods, 0 virtual safety car periods and 0 red flags."
+    },
+    {
+      "season": 2023,
+      "round": 19,
+      "race": "Mexico City Grand Prix",
+      "chunks": 1347,
+      "by_type": {
+        "lap": 1252,
+        "pit_stop": 20,
+        "race": 20,
+        "race_summary": 1,
+        "stint": 54
+      },
+      "summary": "The 2023 Mexico City Grand Prix was won by VER, with HAM in P2 and LEC in P3. Weather: no rain was recorded, only dry-weather tires were used, average track temperature 45.6°C. The race had 2 safety car periods, 1 virtual safety car period and 1 red flag."
+    },
+    {
+      "season": 2023,
+      "round": 20,
+      "race": "São Paulo Grand Prix",
+      "chunks": 1212,
+      "by_type": {
+        "lap": 1089,
+        "pit_stop": 52,
+        "race": 20,
+        "race_summary": 1,
+        "stint": 50
+      },
+      "summary": "The 2023 São Paulo Grand Prix was won by VER, with NOR in P2 and ALO in P3. Weather: rain was recorded in 0% of weather readings, only dry-weather tires were used, average track temperature 46.8°C. The race had 1 safety car period, 0 virtual safety car periods and 1 red flag."
+    },
+    {
+      "season": 2023,
+      "round": 21,
+      "race": "Las Vegas Grand Prix",
+      "chunks": 961,
+      "by_type": {
+        "lap": 861,
+        "pit_stop": 31,
+        "race": 20,
+        "race_summary": 1,
+        "stint": 48
+      },
+      "summary": "The 2023 Las Vegas Grand Prix was won by VER, with LEC in P2 and PER in P3. Weather: no rain was recorded, only dry-weather tires were used, average track temperature 18.0°C. The race had 2 safety car periods, 1 virtual safety car period and 0 red flags."
+    },
+    {
+      "season": 2023,
+      "round": 22,
+      "race": "Abu Dhabi Grand Prix",
+      "chunks": 1271,
+      "by_type": {
+        "lap": 1157,
+        "pit_stop": 37,
+        "race": 20,
+        "race_summary": 1,
+        "stint": 56
+      },
+      "summary": "The 2023 Abu Dhabi Grand Prix was won by VER, with LEC in P2 and RUS in P3. Weather: no rain was recorded, only dry-weather tires were used, average track temperature 33.5°C. The race had 0 safety car periods, 0 virtual safety car periods and 0 red flags."
+    },
+    {
+      "season": 2024,
+      "round": 1,
+      "race": "Bahrain Grand Prix",
+      "chunks": 1253,
+      "by_type": {
+        "lap": 1127,
+        "pit_stop": 43,
+        "race": 20,
+        "race_summary": 1,
+        "stint": 62
+      },
+      "summary": "The 2024 Bahrain Grand Prix was won by VER, with PER in P2 and SAI in P3. Weather: no rain was recorded, only dry-weather tires were used, average track temperature 23.7°C. The race had 0 safety car periods, 0 virtual safety car periods and 0 red flags."
+    },
+    {
+      "season": 2024,
+      "round": 2,
+      "race": "Saudi Arabian Grand Prix",
+      "chunks": 951,
+      "by_type": {
+        "lap": 873,
+        "pit_stop": 19,
+        "race": 20,
+        "race_summary": 1,
+        "stint": 38
+      },
+      "summary": "The 2024 Saudi Arabian Grand Prix was won by VER, with PER in P2 and LEC in P3. Weather: no rain was recorded, only dry-weather tires were used, average track temperature 31.6°C. The race had 1 safety car period, 0 virtual safety car periods and 0 red flags."
+    },
+    {
+      "season": 2024,
+      "round": 3,
+      "race": "Australian Grand Prix",
+      "chunks": 1106,
+      "by_type": {
+        "lap": 995,
+        "pit_stop": 36,
+        "race": 19,
+        "race_summary": 1,
+        "stint": 55
+      },
+      "summary": "The 2024 Australian Grand Prix was won by SAI, with LEC in P2 and NOR in P3. Weather: no rain was recorded, only dry-weather tires were used, average track temperature 38.4°C. The race had 0 safety car periods, 2 virtual safety car periods and 0 red flags."
+    },
+    {
+      "season": 2024,
+      "round": 4,
+      "race": "Japanese Grand Prix",
+      "chunks": 986,
+      "by_type": {
+        "lap": 876,
+        "pit_stop": 36,
+        "race": 20,
+        "race_summary": 1,
+        "stint": 53
+      },
+      "summary": "The 2024 Japanese Grand Prix was won by VER, with PER in P2 and SAI in P3. Weather: no rain was recorded, only dry-weather tires were used, average track temperature 37.5°C. The race had 0 safety car periods, 0 virtual safety car periods and 1 red flag."
+    },
+    {
+      "season": 2024,
+      "round": 5,
+      "race": "Chinese Grand Prix",
+      "chunks": 1128,
+      "by_type": {
+        "lap": 1007,
+        "pit_stop": 40,
+        "race": 20,
+        "race_summary": 1,
+        "stint": 60
+      },
+      "summary": "The 2024 Chinese Grand Prix was won by VER, with NOR in P2 and PER in P3. Weather: no rain was recorded, only dry-weather tires were used, average track temperature 29.8°C. The race had 2 safety car periods, 1 virtual safety car period and 0 red flags."
+    },
+    {
+      "season": 2024,
+      "round": 6,
+      "race": "Miami Grand Prix",
+      "chunks": 1203,
+      "by_type": {
+        "lap": 1106,
+        "pit_stop": 28,
+        "race": 20,
+        "race_summary": 1,
+        "stint": 48
+      },
+      "summary": "The 2024 Miami Grand Prix was won by NOR, with VER in P2 and LEC in P3. Weather: no rain was recorded, only dry-weather tires were used, average track temperature 44.7°C. The race had 1 safety car period, 1 virtual safety car period and 0 red flags."
+    },
+    {
+      "season": 2024,
+      "round": 7,
+      "race": "Emilia Romagna Grand Prix",
+      "chunks": 1331,
+      "by_type": {
+        "lap": 1237,
+        "pit_stop": 27,
+        "race": 20,
+        "race_summary": 1,
+        "stint": 46
+      },
+      "summary": "The 2024 Emilia Romagna Grand Prix was won by VER, with NOR in P2 and LEC in P3. Weather: no rain was recorded, only dry-weather tires were used, average track temperature 42.0°C. The race had 0 safety car periods, 0 virtual safety car periods and 0 red flags."
+    },
+    {
+      "season": 2024,
+      "round": 8,
+      "race": "Monaco Grand Prix",
+      "chunks": 1277,
+      "by_type": {
+        "lap": 1226,
+        "pit_stop": 7,
+        "race": 20,
+        "race_summary": 1,
+        "stint": 23
+      },
+      "summary": "The 2024 Monaco Grand Prix was won by LEC, with PIA in P2 and SAI in P3. Weather: no rain was recorded, only dry-weather tires were used, average track temperature 46.3°C. The race had 1 safety car period, 0 virtual safety car periods and 1 red flag."
+    },
+    {
+      "season": 2024,
+      "round": 9,
+      "race": "Canadian Grand Prix",
+      "chunks": 1392,
+      "by_type": {
+        "lap": 1267,
+        "pit_stop": 42,
+        "race": 20,
+        "race_summary": 1,
+        "stint": 62
+      },
+      "summary": "The 2024 Canadian Grand Prix was won by VER, with NOR in P2 and RUS in P3. Weather: rain was recorded in 27% of weather readings, intermediate or wet tires were used, average track temperature 24.6°C. The race had 2 safety car periods, 0 virtual safety car periods and 0 red flags."
+    },
+    {
+      "season": 2024,
+      "round": 10,
+      "race": "Spanish Grand Prix",
+      "chunks": 1435,
+      "by_type": {
+        "lap": 1310,
+        "pit_stop": 42,
+        "race": 20,
+        "race_summary": 1,
+        "stint": 62
+      },
+      "summary": "The 2024 Spanish Grand Prix was won by VER, with NOR in P2 and HAM in P3. Weather: rain was recorded in 1% of weather readings, only dry-weather tires were used, average track temperature 41.1°C. The race had 0 safety car periods, 0 virtual safety car periods and 0 red flags."
+    },
+    {
+      "season": 2024,
+      "round": 11,
+      "race": "Austrian Grand Prix",
+      "chunks": 1534,
+      "by_type": {
+        "lap": 1405,
+        "pit_stop": 45,
+        "race": 20,
+        "race_summary": 1,
+        "stint": 63
+      },
+      "summary": "The 2024 Austrian Grand Prix was won by RUS, with PIA in P2 and SAI in P3. Weather: rain was recorded in 1% of weather readings, only dry-weather tires were used, average track temperature 46.4°C. The race had 0 safety car periods, 1 virtual safety car period and 0 red flags."
+    },
+    {
+      "season": 2024,
+      "round": 12,
+      "race": "British Grand Prix",
+      "chunks": 1090,
+      "by_type": {
+        "lap": 960,
+        "pit_stop": 45,
+        "race": 20,
+        "race_summary": 1,
+        "stint": 64
+      },
+      "summary": "The 2024 British Grand Prix was won by HAM, with VER in P2 and NOR in P3. Weather: rain was recorded in 35% of weather readings, intermediate or wet tires were used, average track temperature 27.7°C. The race had 0 safety car periods, 0 virtual safety car periods and 0 red flags."
+    },
+    {
+      "season": 2024,
+      "round": 13,
+      "race": "Hungarian Grand Prix",
+      "chunks": 1476,
+      "by_type": {
+        "lap": 1355,
+        "pit_stop": 40,
+        "race": 20,
+        "race_summary": 1,
+        "stint": 60
+      },
+      "summary": "The 2024 Hungarian Grand Prix was won by PIA, with NOR in P2 and HAM in P3. Weather: no rain was recorded, only dry-weather tires were used, average track temperature 44.9°C. The race had 0 safety car periods, 0 virtual safety car periods and 0 red flags."
+    },
+    {
+      "season": 2024,
+      "round": 14,
+      "race": "Belgian Grand Prix",
+      "chunks": 949,
+      "by_type": {
+        "lap": 840,
+        "pit_stop": 34,
+        "race": 20,
+        "race_summary": 1,
+        "stint": 54
+      },
+      "summary": "The 2024 Belgian Grand Prix was won by HAM, with PIA in P2 and LEC in P3. Weather: no rain was recorded, only dry-weather tires were used, average track temperature 42.3°C. The race had 0 safety car periods, 0 virtual safety car periods and 0 red flags."
+    },
+    {
+      "season": 2024,
+      "round": 15,
+      "race": "Dutch Grand Prix",
+      "chunks": 1519,
+      "by_type": {
+        "lap": 1426,
+        "pit_stop": 26,
+        "race": 20,
+        "race_summary": 1,
+        "stint": 46
+      },
+      "summary": "The 2024 Dutch Grand Prix was won by NOR, with VER in P2 and LEC in P3. Weather: no rain was recorded, only dry-weather tires were used, average track temperature 30.8°C. The race had 0 safety car periods, 0 virtual safety car periods and 0 red flags."
+    },
+    {
+      "season": 2024,
+      "round": 16,
+      "race": "Italian Grand Prix",
+      "chunks": 1109,
+      "by_type": {
+        "lap": 1008,
+        "pit_stop": 30,
+        "race": 20,
+        "race_summary": 1,
+        "stint": 50
+      },
+      "summary": "The 2024 Italian Grand Prix was won by LEC, with PIA in P2 and NOR in P3. Weather: no rain was recorded, only dry-weather tires were used, average track temperature 49.3°C. The race had 0 safety car periods, 0 virtual safety car periods and 0 red flags."
+    },
+    {
+      "season": 2024,
+      "round": 17,
+      "race": "Azerbaijan Grand Prix",
+      "chunks": 1034,
+      "by_type": {
+        "lap": 952,
+        "pit_stop": 22,
+        "race": 20,
+        "race_summary": 1,
+        "stint": 39
+      },
+      "summary": "The 2024 Azerbaijan Grand Prix was won by PIA, with LEC in P2 and RUS in P3. Weather: no rain was recorded, only dry-weather tires were used, average track temperature 44.3°C. The race had 0 safety car periods, 1 virtual safety car period and 0 red flags."
+    },
+    {
+      "season": 2024,
+      "round": 18,
+      "race": "Singapore Grand Prix",
+      "chunks": 1263,
+      "by_type": {
+        "lap": 1176,
+        "pit_stop": 23,
+        "race": 20,
+        "race_summary": 1,
+        "stint": 43
+      },
+      "summary": "The 2024 Singapore Grand Prix was won by NOR, with VER in P2 and PIA in P3. Weather: no rain was recorded, only dry-weather tires were used, average track temperature 36.4°C. The race had 0 safety car periods, 0 virtual safety car periods and 0 red flags."
+    },
+    {
+      "season": 2024,
+      "round": 19,
+      "race": "United States Grand Prix",
+      "chunks": 1118,
+      "by_type": {
+        "lap": 1031,
+        "pit_stop": 23,
+        "race": 20,
+        "race_summary": 1,
+        "stint": 43
+      },
+      "summary": "The 2024 United States Grand Prix was won by LEC, with SAI in P2 and VER in P3. Weather: no rain was recorded, only dry-weather tires were used, average track temperature 46.6°C. The race had 1 safety car period, 0 virtual safety car periods and 0 red flags."
+    },
+    {
+      "season": 2024,
+      "round": 20,
+      "race": "Mexico City Grand Prix",
+      "chunks": 1294,
+      "by_type": {
+        "lap": 1213,
+        "pit_stop": 21,
+        "race": 20,
+        "race_summary": 1,
+        "stint": 39
+      },
+      "summary": "The 2024 Mexico City Grand Prix was won by SAI, with NOR in P2 and LEC in P3. Weather: no rain was recorded, only dry-weather tires were used, average track temperature 35.6°C. The race had 1 safety car period, 0 virtual safety car periods and 0 red flags."
+    },
+    {
+      "season": 2024,
+      "round": 21,
+      "race": "São Paulo Grand Prix",
+      "chunks": 1184,
+      "by_type": {
+        "lap": 1097,
+        "pit_stop": 17,
+        "race": 20,
+        "race_summary": 1,
+        "stint": 49
+      },
+      "summary": "The 2024 São Paulo Grand Prix was won by VER, with OCO in P2 and GAS in P3. Weather: rain was recorded in 58% of weather readings, intermediate or wet tires were used, average track temperature 25.8°C. The race had 2 safety car periods, 1 virtual safety car period and 1 red flag."
+    },
+    {
+      "season": 2024,
+      "round": 22,
+      "race": "Las Vegas Grand Prix",
+      "chunks": 1056,
+      "by_type": {
+        "lap": 938,
+        "pit_stop": 39,
+        "race": 20,
+        "race_summary": 1,
+        "stint": 58
+      },
+      "summary": "The 2024 Las Vegas Grand Prix was won by RUS, with HAM in P2 and SAI in P3. Weather: no rain was recorded, only dry-weather tires were used, average track temperature 17.7°C. The race had 0 safety car periods, 0 virtual safety car periods and 0 red flags."
+    },
+    {
+      "season": 2024,
+      "round": 23,
+      "race": "Qatar Grand Prix",
+      "chunks": 1049,
+      "by_type": {
+        "lap": 923,
+        "pit_stop": 60,
+        "race": 20,
+        "race_summary": 1,
+        "stint": 45
+      },
+      "summary": "The 2024 Qatar Grand Prix was won by VER, with LEC in P2 and PIA in P3. Weather: no rain was recorded, only dry-weather tires were used, average track temperature 22.8°C. The race had 3 safety car periods, 1 virtual safety car period and 0 red flags."
+    },
+    {
+      "season": 2024,
+      "round": 24,
+      "race": "Abu Dhabi Grand Prix",
+      "chunks": 1127,
+      "by_type": {
+        "lap": 1033,
+        "pit_stop": 28,
+        "race": 20,
+        "race_summary": 1,
+        "stint": 45
+      },
+      "summary": "The 2024 Abu Dhabi Grand Prix was won by NOR, with SAI in P2 and LEC in P3. Weather: no rain was recorded, only dry-weather tires were used, average track temperature 31.8°C. The race had 0 safety car periods, 1 virtual safety car period and 0 red flags."
+    },
+    {
+      "season": 2025,
+      "round": 1,
+      "race": "Australian Grand Prix",
+      "chunks": 1026,
+      "by_type": {
+        "lap": 858,
+        "pit_stop": 82,
+        "race": 20,
+        "race_summary": 1,
+        "stint": 65
+      },
+      "summary": "The 2025 Australian Grand Prix was won by NOR, with VER in P2 and RUS in P3. Weather: rain was recorded in 33% of weather readings, intermediate or wet tires were used, average track temperature 18.9°C. The race had 3 safety car periods, 0 virtual safety car periods and 0 red flags."
+    },
+    {
+      "season": 2025,
+      "round": 2,
+      "race": "Chinese Grand Prix",
+      "chunks": 1155,
+      "by_type": {
+        "lap": 1065,
+        "pit_stop": 25,
+        "race": 20,
+        "race_summary": 1,
+        "stint": 44
+      },
+      "summary": "The 2025 Chinese Grand Prix was won by PIA, with NOR in P2 and RUS in P3. Weather: no rain was recorded, only dry-weather tires were used, average track temperature 35.8°C. The race had 0 safety car periods, 0 virtual safety car periods and 0 red flags."
+    },
+    {
+      "season": 2025,
+      "round": 3,
+      "race": "Japanese Grand Prix",
+      "chunks": 1142,
+      "by_type": {
+        "lap": 1059,
+        "pit_stop": 21,
+        "race": 20,
+        "race_summary": 1,
+        "stint": 41
+      },
+      "summary": "The 2025 Japanese Grand Prix was won by VER, with NOR in P2 and PIA in P3. Weather: no rain was recorded, only dry-weather tires were used, average track temperature 20.5°C. The race had 0 safety car periods, 0 virtual safety car periods and 0 red flags."
+    },
+    {
+      "season": 2025,
+      "round": 4,
+      "race": "Bahrain Grand Prix",
+      "chunks": 1239,
+      "by_type": {
+        "lap": 1115,
+        "pit_stop": 42,
+        "race": 20,
+        "race_summary": 1,
+        "stint": 61
+      },
+      "summary": "The 2025 Bahrain Grand Prix was won by PIA, with RUS in P2 and NOR in P3. Weather: no rain was recorded, only dry-weather tires were used, average track temperature 31.9°C. The race had 1 safety car period, 0 virtual safety car periods and 0 red flags."
+    },
+    {
+      "season": 2025,
+      "round": 5,
+      "race": "Saudi Arabian Grand Prix",
+      "chunks": 935,
+      "by_type": {
+        "lap": 861,
+        "pit_stop": 19,
+        "race": 20,
+        "race_summary": 1,
+        "stint": 34
+      },
+      "summary": "The 2025 Saudi Arabian Grand Prix was won by PIA, with VER in P2 and LEC in P3. Weather: no rain was recorded, only dry-weather tires were used, average track temperature 37.8°C. The race had 1 safety car period, 0 virtual safety car periods and 0 red flags."
+    },
+    {
+      "season": 2025,
+      "round": 6,
+      "race": "Miami Grand Prix",
+      "chunks": 1078,
+      "by_type": {
+        "lap": 1002,
+        "pit_stop": 18,
+        "race": 20,
+        "race_summary": 1,
+        "stint": 37
+      },
+      "summary": "The 2025 Miami Grand Prix was won by PIA, with NOR in P2 and RUS in P3. Weather: rain was recorded in 3% of weather readings, only dry-weather tires were used, average track temperature 38.7°C. The race had 0 safety car periods, 3 virtual safety car periods and 0 red flags."
+    },
+    {
+      "season": 2025,
+      "round": 7,
+      "race": "Emilia Romagna Grand Prix",
+      "chunks": 1319,
+      "by_type": {
+        "lap": 1205,
+        "pit_stop": 37,
+        "race": 20,
+        "race_summary": 1,
+        "stint": 56
+      },
+      "summary": "The 2025 Emilia Romagna Grand Prix was won by VER, with NOR in P2 and PIA in P3. Weather: no rain was recorded, only dry-weather tires were used, average track temperature 42.7°C. The race had 1 safety car period, 1 virtual safety car period and 0 red flags."
+    },
+    {
+      "season": 2025,
+      "round": 8,
+      "race": "Monaco Grand Prix",
+      "chunks": 1538,
+      "by_type": {
+        "lap": 1423,
+        "pit_stop": 40,
+        "race": 20,
+        "race_summary": 1,
+        "stint": 54
+      },
+      "summary": "The 2025 Monaco Grand Prix was won by NOR, with LEC in P2 and PIA in P3. Weather: no rain was recorded, only dry-weather tires were used, average track temperature 43.3°C. The race had 0 safety car periods, 1 virtual safety car period and 0 red flags."
+    },
+    {
+      "season": 2025,
+      "round": 9,
+      "race": "Spanish Grand Prix",
+      "chunks": 1348,
+      "by_type": {
+        "lap": 1202,
+        "pit_stop": 54,
+        "race": 19,
+        "race_summary": 1,
+        "stint": 72
+      },
+      "summary": "The 2025 Spanish Grand Prix was won by PIA, with NOR in P2 and LEC in P3. Weather: no rain was recorded, only dry-weather tires were used, average track temperature 48.5°C. The race had 1 safety car period, 0 virtual safety car periods and 0 red flags."
+    },
+    {
+      "season": 2025,
+      "round": 10,
+      "race": "Canadian Grand Prix",
+      "chunks": 1498,
+      "by_type": {
+        "lap": 1346,
+        "pit_stop": 82,
+        "race": 20,
+        "race_summary": 1,
+        "stint": 49
+      },
+      "summary": "The 2025 Canadian Grand Prix was won by RUS, with VER in P2 and ANT in P3. Weather: rain was recorded in 1% of weather readings, only dry-weather tires were used, average track temperature 49.3°C. The race had 1 safety car period, 0 virtual safety car periods and 0 red flags."
+    },
+    {
+      "season": 2025,
+      "round": 11,
+      "race": "Austrian Grand Prix",
+      "chunks": 1226,
+      "by_type": {
+        "lap": 1124,
+        "pit_stop": 32,
+        "race": 20,
+        "race_summary": 1,
+        "stint": 49
+      },
+      "summary": "The 2025 Austrian Grand Prix was won by NOR, with PIA in P2 and LEC in P3. Weather: no rain was recorded, only dry-weather tires were used, average track temperature 49.2°C. The race had 1 safety car period, 0 virtual safety car periods and 0 red flags."
+    },
+    {
+      "season": 2025,
+      "round": 12,
+      "race": "British Grand Prix",
+      "chunks": 843,
+      "by_type": {
+        "lap": 734,
+        "pit_stop": 35,
+        "race": 20,
+        "race_summary": 1,
+        "stint": 53
+      },
+      "summary": "The 2025 British Grand Prix was won by NOR, with PIA in P2 and HUL in P3. Weather: rain was recorded in 18% of weather readings, intermediate or wet tires were used, average track temperature 23.6°C. The race had 2 safety car periods, 2 virtual safety car periods and 0 red flags."
+    },
+    {
+      "season": 2025,
+      "round": 13,
+      "race": "Belgian Grand Prix",
+      "chunks": 912,
+      "by_type": {
+        "lap": 819,
+        "pit_stop": 26,
+        "race": 20,
+        "race_summary": 1,
+        "stint": 46
+      },
+      "summary": "The 2025 Belgian Grand Prix was won by PIA, with NOR in P2 and LEC in P3. Weather: rain was recorded in 46% of weather readings, intermediate or wet tires were used, average track temperature 24.1°C. The race had 1 safety car period, 0 virtual safety car periods and 0 red flags."
+    },
+    {
+      "season": 2025,
+      "round": 14,
+      "race": "Hungarian Grand Prix",
+      "chunks": 1467,
+      "by_type": {
+        "lap": 1368,
+        "pit_stop": 29,
+        "race": 20,
+        "race_summary": 1,
+        "stint": 49
+      },
+      "summary": "The 2025 Hungarian Grand Prix was won by NOR, with PIA in P2 and RUS in P3. Weather: no rain was recorded, only dry-weather tires were used, average track temperature 32.7°C. The race had 0 safety car periods, 0 virtual safety car periods and 0 red flags."
+    },
+    {
+      "season": 2025,
+      "round": 15,
+      "race": "Dutch Grand Prix",
+      "chunks": 1481,
+      "by_type": {
+        "lap": 1362,
+        "pit_stop": 39,
+        "race": 20,
+        "race_summary": 1,
+        "stint": 59
+      },
+      "summary": "The 2025 Dutch Grand Prix was won by PIA, with VER in P2 and HAD in P3. Weather: no rain was recorded, only dry-weather tires were used, average track temperature 28.0°C. The race had 3 safety car periods, 1 virtual safety car period and 0 red flags."
+    },
+    {
+      "season": 2025,
+      "round": 16,
+      "race": "Italian Grand Prix",
+      "chunks": 1051,
+      "by_type": {
+        "lap": 974,
+        "pit_stop": 19,
+        "race": 20,
+        "race_summary": 1,
+        "stint": 37
+      },
+      "summary": "The 2025 Italian Grand Prix was won by VER, with NOR in P2 and PIA in P3. Weather: no rain was recorded, only dry-weather tires were used, average track temperature 43.3°C. The race had 0 safety car periods, 0 virtual safety car periods and 0 red flags."
+    },
+    {
+      "season": 2025,
+      "round": 17,
+      "race": "Azerbaijan Grand Prix",
+      "chunks": 989,
+      "by_type": {
+        "lap": 910,
+        "pit_stop": 21,
+        "race": 20,
+        "race_summary": 1,
+        "stint": 37
+      },
+      "summary": "The 2025 Azerbaijan Grand Prix was won by VER, with RUS in P2 and SAI in P3. Weather: no rain was recorded, only dry-weather tires were used, average track temperature 26.1°C. The race had 1 safety car period, 0 virtual safety car periods and 0 red flags."
+    },
+    {
+      "season": 2025,
+      "round": 18,
+      "race": "Singapore Grand Prix",
+      "chunks": 1316,
+      "by_type": {
+        "lap": 1229,
+        "pit_stop": 23,
+        "race": 20,
+        "race_summary": 1,
+        "stint": 43
+      },
+      "summary": "The 2025 Singapore Grand Prix was won by RUS, with VER in P2 and NOR in P3. Weather: rain was recorded in 4% of weather readings, only dry-weather tires were used, average track temperature 33.9°C. The race had 0 safety car periods, 0 virtual safety car periods and 0 red flags."
+    },
+    {
+      "season": 2025,
+      "round": 19,
+      "race": "United States Grand Prix",
+      "chunks": 1149,
+      "by_type": {
+        "lap": 1066,
+        "pit_stop": 21,
+        "race": 20,
+        "race_summary": 1,
+        "stint": 41
+      },
+      "summary": "The 2025 United States Grand Prix was won by VER, with NOR in P2 and LEC in P3. Weather: no rain was recorded, only dry-weather tires were used, average track temperature 45.0°C. The race had 0 safety car periods, 1 virtual safety car period and 0 red flags."
+    },
+    {
+      "season": 2025,
+      "round": 20,
+      "race": "Mexico City Grand Prix",
+      "chunks": 1357,
+      "by_type": {
+        "lap": 1262,
+        "pit_stop": 27,
+        "race": 20,
+        "race_summary": 1,
+        "stint": 47
+      },
+      "summary": "The 2025 Mexico City Grand Prix was won by NOR, with LEC in P2 and VER in P3. Weather: no rain was recorded, only dry-weather tires were used, average track temperature 50.6°C. The race had 0 safety car periods, 1 virtual safety car period and 0 red flags."
+    },
+    {
+      "season": 2025,
+      "round": 21,
+      "race": "São Paulo Grand Prix",
+      "chunks": 1363,
+      "by_type": {
+        "lap": 1249,
+        "pit_stop": 37,
+        "race": 20,
+        "race_summary": 1,
+        "stint": 56
+      },
+      "summary": "The 2025 São Paulo Grand Prix was won by NOR, with ANT in P2 and VER in P3. Weather: no rain was recorded, only dry-weather tires were used, average track temperature 30.7°C. The race had 1 safety car period, 1 virtual safety car period and 0 red flags."
+    },
+    {
+      "season": 2025,
+      "round": 22,
+      "race": "Las Vegas Grand Prix",
+      "chunks": 965,
+      "by_type": {
+        "lap": 884,
+        "pit_stop": 23,
+        "race": 20,
+        "race_summary": 1,
+        "stint": 37
+      },
+      "summary": "The 2025 Las Vegas Grand Prix was won by VER, with RUS in P2 and ANT in P3. Weather: no rain was recorded, only dry-weather tires were used, average track temperature 19.5°C. The race had 0 safety car periods, 2 virtual safety car periods and 0 red flags."
+    },
+    {
+      "season": 2025,
+      "round": 23,
+      "race": "Qatar Grand Prix",
+      "chunks": 1185,
+      "by_type": {
+        "lap": 1064,
+        "pit_stop": 41,
+        "race": 20,
+        "race_summary": 1,
+        "stint": 59
+      },
+      "summary": "The 2025 Qatar Grand Prix was won by VER, with PIA in P2 and SAI in P3. Weather: no rain was recorded, only dry-weather tires were used, average track temperature 28.2°C. The race had 1 safety car period, 0 virtual safety car periods and 0 red flags."
+    },
+    {
+      "season": 2025,
+      "round": 24,
+      "race": "Abu Dhabi Grand Prix",
+      "chunks": 1251,
+      "by_type": {
+        "lap": 1156,
+        "pit_stop": 27,
+        "race": 20,
+        "race_summary": 1,
+        "stint": 47
+      },
+      "summary": "The 2025 Abu Dhabi Grand Prix was won by VER, with PIA in P2 and NOR in P3. Weather: no rain was recorded, only dry-weather tires were used, average track temperature 31.1°C. The race had 0 safety car periods, 0 virtual safety car periods and 0 red flags."
+    }
+  ]
+}
