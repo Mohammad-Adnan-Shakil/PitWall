@@ -1,12 +1,14 @@
-﻿venv/
+# Python
+venv/
 __pycache__/
+.pytest_cache/
+
+# Secrets
 .env
+
+# FastF1 downloads
 cache/
+
+# Frontend
 frontend/node_modules/
 frontend/dist/
-naive_results.json
-agentic_results.json
-debug_db.py
-test_fastf1.py
-test_db_connection.py
-get_race.py
